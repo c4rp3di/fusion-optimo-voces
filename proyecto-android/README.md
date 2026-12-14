@@ -1,4 +1,4 @@
-# Optimo Voces 1.0.1
+# Optimo Voces 1.1.0
 
 Motor de texto a voz del sistema + estudio para crear voces. Paquete `com.optimo.voces`. Compila con Fusion (misma
 combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk 26; única dependencia: androidx.webkit).
@@ -14,10 +14,12 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
 
 ## Pendiente (siguiente versión)
 - Motor neuronal en el móvil (ONNX Runtime + fonemizador) para hablar con el modelo `.onnx` entrenado en Colab.
-- Cuaderno de entrenamiento de Piper (no incluido: hay que comprobarlo contra la guía actual de Piper).
 
 ## Estructura
 - `Perfil, Wav, Efectos, AudioUtil, Dataset`: lógica pura (sin Android), probada en el ordenador.
 - `Motor, Sintesis, ServicioVoz, ActividadesTts`: motor del sistema. `Grabador, Reproductor`: audio.
 - `Puente, MainActivity`: WebView + puente JS (solo contenido propio, enlaces externos fuera).
 - `assets/frases/es.txt`: frases para grabar (editable).
+
+## Entrenamiento
+`colab/entrenar_voz_piper.ipynb`: cuaderno de Colab para el ajuste fino con Piper (piper1-gpl, `piper_tts.train`), hecho a partir de su guía TRAINING.md. Se abre desde la app con una URL de Colab->GitHub (constante `CUADERNO` en `assets/estudio/index.html`; asume el repo c4rp3di/fusion-optimo-voces, ruta proyecto-android/colab/). Sin probar de punta a punta.
