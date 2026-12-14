@@ -15,6 +15,7 @@ object Almacen {
         if (app == null) app = c.applicationContext
     }
 
+    fun contexto(): Context = ctx()
     private fun ctx(): Context = app ?: throw IllegalStateException("Almacen.iniciar() no se llamó")
     private fun archivo(): File = File(ctx().filesDir, "perfiles.json")
     private fun prefs() = ctx().getSharedPreferences("voces", Context.MODE_PRIVATE)
@@ -108,7 +109,7 @@ object Almacen {
 
     fun aJson(p: Perfil): JSONObject {
         val o = JSONObject()
-        o.put("id", p.id); o.put("nombre", p.nombre); o.put("vozBase", p.vozBase)
+        o.put("id", p.id); o.put("nombre", p.nombre); o.put("vozBase", p.vozBase); o.put("modelo", p.modelo)
         o.put("velocidad", p.velocidad.toDouble()); o.put("tono", p.tono.toDouble()); o.put("tamano", p.tamano.toDouble())
         o.put("volumen", p.volumen.toDouble()); o.put("pasoAlto", p.pasoAlto.toDouble()); o.put("pasoBajo", p.pasoBajo.toDouble())
         o.put("distorsion", p.distorsion.toDouble()); o.put("bits", p.bits); o.put("reduccion", p.reduccion)
@@ -141,7 +142,8 @@ object Almacen {
             ecoMezcla = num(o, "ecoMezcla", d.ecoMezcla, 0f, 1f),
             reverbSala = num(o, "reverbSala", d.reverbSala, 0f, 1f),
             reverbAmort = num(o, "reverbAmort", d.reverbAmort, 0f, 1f),
-            reverbMezcla = num(o, "reverbMezcla", d.reverbMezcla, 0f, 1f)
+            reverbMezcla = num(o, "reverbMezcla", d.reverbMezcla, 0f, 1f),
+            modelo = o.optString("modelo", "")
         )
     }
 }
