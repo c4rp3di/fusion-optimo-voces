@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Optimo Voces</title>
+<style>
+:root{--bg:#14121f;--p1:#1e1b2e;--p2:#292540;--lin:#38335a;--txt:#f1eff9;--mut:#a29ebd;--acc:#8b7cff;--acc2:#5b4bdb;--ok:#3ddc97;--mal:#ff6b81;--av:#ffc857}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:14px 16px 24px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:16px;margin:18px 0 8px}
+p{margin:6px 0}.mut{color:var(--mut)}.peq{font-size:13px}
+nav{display:flex;background:var(--p1);border-top:1px solid var(--lin);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px 8px;font:inherit;font-size:12px}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--acc)}
+.card{background:var(--p1);border:1px solid var(--lin);border-radius:14px;padding:12px;margin:10px 0}
+.card.act{border-color:var(--acc)}
+.fila{display:flex;align-items:center;gap:8px}.fila.sep{justify-content:space-between}.fila.w{flex-wrap:wrap}
+button.b{background:var(--p2);color:var(--txt);border:1px solid var(--lin);border-radius:10px;padding:9px 13px;font:inherit}
+button.b.p{background:var(--acc2);border-color:var(--acc2)}button.b.r{border-color:var(--mal);color:var(--mal)}
+button.b:disabled{opacity:.45}
+.chip{display:inline-block;background:var(--p2);border-radius:20px;padding:2px 9px;font-size:12px;color:var(--mut);margin:2px 3px 0 0}
+.chip.ok{color:var(--ok)}.chip.av{color:var(--av)}
+input[type=text],textarea,select{width:100%;background:var(--p2);color:var(--txt);border:1px solid var(--lin);border-radius:10px;padding:9px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.ctl{margin:10px 0}.ctl label{display:flex;justify-content:space-between;font-size:13px}.ctl label span{color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.hoja{position:fixed;inset:0;background:var(--bg);overflow-y:auto;padding:14px 16px 40px;display:none;z-index:5}
+.hoja.on{display:block}
+.barra{height:8px;background:var(--p2);border-radius:5px;overflow:hidden}.barra i{display:block;height:100%;background:var(--acc);width:0}
+.frase{font-size:21px;line-height:1.35;padding:14px 4px;min-height:96px}
+.medidor{height:12px;background:var(--p2);border-radius:6px;overflow:hidden;margin:6px 0}.medidor i{display:block;height:100%;width:0;background:var(--ok);transition:width .06s}
+.rec{width:84px;height:84px;border-radius:50%;border:4px solid var(--lin);background:var(--mal);color:#fff;font-size:15px;margin:6px auto;display:block}
+.rec.on{animation:p 1s infinite}@keyframes p{50%{transform:scale(1.07)}}
+.lista{max-height:240px;overflow-y:auto;border:1px solid var(--lin);border-radius:10px}
+.lista div{padding:8px 10px;border-bottom:1px solid var(--lin);font-size:13px;display:flex;gap:8px}
+.lista div.cur{background:var(--p2)}.lista div:last-child{border:0}
+.msg{border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px;background:var(--p2)}.msg.ok{border-left:4px solid var(--ok)}.msg.mal{border-left:4px solid var(--mal)}.msg.av{border-left:4px solid var(--av)}
+ol.pasos{padding-left:20px}ol.pasos li{margin:8px 0}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="hoja" id="hoja"></div>
+
+<script>
+// ---------------------------------------------------------------------------------------------
+// Puente con la app. Si se abre este HTML en un navegador normal (p. ej. la vista previa de Fusion), se usa una
+// versión de mentira para poder ver y editar la interfaz.
+// ---------------------------------------------------------------------------------------------
+if(!window.Voces){(function(){
+  const PS=[{id:'natural',nombre:'Natural'},{id:'robot',nombre:'Robot',robot:.85,bits:12,coro:.3},{id:'cueva',nombre:'Cueva',reverbMezcla:.6,reverbSala:1,ecoMezcla:.35,ecoRep:.45}];
+  let rec=[0,1,2],t=null,L='';
+  const ev=(n,d)=>setTimeout(()=>window.alEvento&&window.alEvento(n,JSON.stringify(d)),50);
+  window.Voces={
+    estado:()=>JSON.stringify({version:'demo',perfiles:PS,activo:'natural',motores:[{pkg:'com.google.android.tts',nombre:'Voz de Google'}],motorBase:'com.google.android.tts',motorEstado:'ok',motorDefecto:'com.google.android.tts',miPaquete:'com.optimo.voces',optimo:true}),
+    guardarPerfil:j=>{const p=JSON.parse(j);const i=PS.findIndex(x=>x.id===p.id);i<0?PS.push(p):PS[i]=p;return 'ok'},
+    borrarPerfil:id=>{const i=PS.findIndex(x=>x.id===id);if(i>=0&&PS.length>1)PS.splice(i,1);return 'ok'},
+    activarPerfil:()=>'ok',elegirMotor:()=>'ok',
+    vocesBase:()=>{ev('vocesBase',{voces:[{name:'es-es-x-eed-local',locale:'es-ES',calidad:400,red:false},{name:'es-us-x-sfb-local',locale:'es-US',calidad:400,red:false}]});return 'ok'},
+    probar:()=>{ev('prueba',{estado:'sintetizando'});setTimeout(()=>ev('prueba',{estado:'sonando'}),600);setTimeout(()=>ev('prueba',{estado:'fin'}),2000);return 'ok'},
+    parar:()=>{ev('prueba',{estado:'fin'});return 'ok'},
+    frases:()=>JSON.stringify({base:['Hola, me llamo Carlos y hoy voy a grabar mi voz.','¿Qué hora es en este momento?','El perro de mi vecino ladra todas las mañanas.'],propias:L.split('\n').filter(x=>x.trim())}),
+    frasesPropiasTexto:()=>L,guardarFrasesPropias:x=>{L=x;return 'ok'},
+    datasetEstado:()=>JSON.stringify({grabadas:rec.map(i=>({idx:i,seg:3.2})),minutos:rec.length*3.2/60}),
+    grabarIniciar:()=>{t=setInterval(()=>ev('nivel',{v:Math.random()*.3,pico:.5}),100);return 'ok'},
+    grabarParar:()=>{clearInterval(t);setTimeout(()=>{ev('grabada',{idx:0,seg:3.1,pico:.9,aviso:'',guardada:true,minutos:.2})},300);return 'ok'},
+    escuchar:()=>'ok',borrarGrabacion:()=>'ok',
+    exportarDataset:()=>{ev('exportado',{ok:true,msg:'Dataset guardado (demo).'});return 'ok'},
+    abrirUrl:u=>{window.open(u);return 'ok'},ajustesVozSistema:()=>'ok'
+  };
+})();}
+
+// ---------------------------------------------------------------------------------------------
+const V=window.Voces;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=(m,...a)=>{try{const r=V[m](...a);return typeof r==='string'&&(r[0]==='{'||r[0]==='[')?JSON.parse(r):r}catch(e){return 'error:'+e.message}};
+
+// Todos los ajustes de una voz: clave, texto, rango, paso, neutro, formato
+const CTRL=[
+ {g:'Ritmo y tono'},
+ {k:'velocidad',t:'Velocidad',min:.5,max:2,st:.05,d:1,f:v=>v.toFixed(2)+'×'},
+ {k:'tono',t:'Tono (del motor base)',min:.5,max:2,st:.05,d:1,f:v=>v.toFixed(2)},
+ {k:'tamano',t:'Tamaño de garganta (tono + timbre)',min:-12,max:12,st:.5,d:0,f:v=>(v>0?'+':'')+v+' st'},
+ {k:'volumen',t:'Volumen',min:.2,max:2,st:.05,d:1,f:v=>v.toFixed(2)+'×'},
+ {g:'Filtros'},
+ {k:'pasoAlto',t:'Quitar graves',min:0,max:1500,st:10,d:0,f:v=>v?v+' Hz':'apagado'},
+ {k:'pasoBajo',t:'Quitar agudos',min:0,max:12000,st:100,d:0,f:v=>v?v+' Hz':'apagado'},
+ {g:'Carácter'},
+ {k:'distorsion',t:'Distorsión',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
+ {k:'bits',t:'Resolución (bits)',min:4,max:16,st:1,d:16,f:v=>v>=16?'normal':v+' bits'},
+ {k:'reduccion',t:'Muestreo reducido',min:1,max:16,st:1,d:1,f:v=>v<=1?'normal':'÷'+v},
+ {k:'robot',t:'Robot',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
+ {k:'robotHz',t:'Robot: frecuencia',min:20,max:400,st:5,d:60,f:v=>v+' Hz'},
+ {k:'coro',t:'Coro',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
+ {g:'Eco'},
+ {k:'ecoMs',t:'Retardo',min:50,max:1000,st:10,d:250,f:v=>v+' ms'},
+ {k:'ecoRep',t:'Repeticiones',min:0,max:.9,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
+ {k:'ecoMezcla',t:'Cantidad de eco',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
+ {g:'Reverberación'},
+ {k:'reverbSala',t:'Tamaño de la sala',min:0,max:1,st:.01,d:.5,f:v=>Math.round(v*100)+'%'},
+ {k:'reverbAmort',t:'Amortiguación',min:0,max:1,st:.01,d:.5,f:v=>Math.round(v*100)+'%'},
+ {k:'reverbMezcla',t:'Cantidad de reverb',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'}
+];
+const NUM=CTRL.filter(c=>c.k);
+const nuevoPerfil=()=>{const p={id:'p'+Date.now().toString(36),nombre:'Voz nueva',vozBase:''};NUM.forEach(c=>p[c.k]=c.d);return p};
+const val=(p,c)=>p[c.k]===undefined?c.d:p[c.k];
+
+let S={perfiles:[],activo:'',motores:[],motorEstado:'',motorDefecto:'',optimo:false};
+let tab='voces',editando=null,estadoPrueba='fin',idiomaPrueba='es-ES',textoPrueba='Hola, esta es una prueba de mi voz.';
+let frases=[],grabadas={},minutos=0,cur=0,grabando=false,nivel=0,msgGrab=null,msgExp=null,vocesBase=[],abrirEnOptimo=true;
+
+function refrescar(){const e=J('estado');if(e&&typeof e==='object')S=e;pintar()}
+
+// ---------------------------------------------------------------- eventos de la app
+window.alEvento=(ev,json)=>{let d={};try{d=JSON.parse(json)}catch(e){}
+  if(ev==='prueba'){estadoPrueba=d.estado;window._errPrueba=d.msg||'';if(editando)pintarHoja();else if(tab==='voces')pintar()}
+  else if(ev==='vocesBase'){vocesBase=d.voces||[];if(editando)pintarHoja()}
+  else if(ev==='nivel'){nivel=d.v;const m=$('#med');if(m)m.firstElementChild.style.width=Math.min(100,Math.round(Math.sqrt(d.v)*140))+'%'}
+  else if(ev==='permiso'){msgGrab=d.ok?{t:'ok',m:'Permiso concedido. Pulsa grabar.'}:{t:'mal',m:'Sin permiso de micrófono no se puede grabar. Actívalo en Ajustes del móvil > Apps > Optimo Voces.'};pintar()}
+  else if(ev==='grabada'){grabando=false;minutos=d.minutos;
+    if(d.guardada){grabadas[d.idx]=d.seg;msgGrab=d.aviso?{t:'av',m:'Guardada. '+d.aviso}:{t:'ok',m:'Guardada ('+d.seg.toFixed(1)+' s).'};if(!d.aviso&&d.idx===cur&&cur<frases.length-1)cur++}
+    else msgGrab={t:'mal',m:d.aviso+' No se ha guardado.'};
+    pintar()}
+  else if(ev==='exportado'){msgExp={t:d.ok?'ok':'mal',m:d.msg};pintar()}
+};
+
+// ---------------------------------------------------------------- navegación
+const TABS=[['voces','🎛','Voces'],['mivoz','🎙','Mi voz'],['entrenar','🧠','Entrenar'],['ajustes','⚙','Ajustes']];
+function pintarNav(){$('#nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="irA('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('')}
+function irA(t){if(grabando)return;tab=t;if(t==='mivoz')cargarDataset();pintar()}
+window.atras=()=>{if(editando){cerrarEditor();return true}if(tab!=='voces'){irA('voces');return true}return false};
+
+function pintar(){pintarNav();const m=$('#main');const y=m.scrollTop;
+  m.innerHTML=({voces:vVoces,mivoz:vMiVoz,entrenar:vEntrenar,ajustes:vAjustes})[tab]();m.scrollTop=y}
+
+// ---------------------------------------------------------------- pestaña VOCES
+function resumen(p){const c=[];
+  if(Math.abs(p.tamano||0)>.4)c.push('garganta '+(p.tamano>0?'+':'')+p.tamano);
+  if((p.tono||1)!==1)c.push('tono '+(+p.tono).toFixed(2));
+  if((p.velocidad||1)!==1)c.push('vel '+(+p.velocidad).toFixed(2));
+  if(p.pasoAlto>0||p.pasoBajo>0)c.push('filtro');if(p.distorsion>.01)c.push('distorsión');
+  if((p.bits||16)<16||(p.reduccion||1)>1)c.push('digital');if(p.robot>.01)c.push('robot');if(p.coro>.01)c.push('coro');
+  if(p.ecoMezcla>.01&&p.ecoRep>.01)c.push('eco');if(p.reverbMezcla>.01)c.push('reverb');
+  return c.length?c.map(x=>`<span class="chip">${x}</span>`).join(''):'<span class="chip">sin cambios</span>'}
+
+function vVoces(){
+  const aviso=S.motorEstado==='ninguno'?'<div class="msg mal">No hay ningún motor de voz base instalado. Instala «Servicios de voz de Google» (u otro) y reabre la app.</div>':
+    S.motorEstado==='error'?'<div class="msg mal">El motor base no arranca. Elige otro en Ajustes.</div>':'';
+  const prueba=estadoPrueba==='error'?`<div class="msg mal">${esc(window._errPrueba||'Error')}</div>`:'';
+  return `<h1>Tus voces</h1><p class="mut peq">Cada voz es el motor base + ajustes y efectos. La marcada con ✓ es la que usan las apps (como Optimo) al leer.</p>${aviso}${prueba}
+  <div class="fila w"><button class="b p" onclick="editar(null)">＋ Nueva</button><button class="b" onclick="aleatoria()">🎲 Aleatoria</button></div>
+  ${S.perfiles.map(p=>`<div class="card ${p.id===S.activo?'act':''}">
+    <div class="fila sep"><b>${esc(p.nombre)}</b>${p.id===S.activo?'<span class="chip ok">✓ voz activa</span>':''}</div>
+    <div>${resumen(p)}</div>
+    <div class="fila w" style="margin-top:9px">
+      <button class="b" onclick="probarId('${p.id}')">${estadoPrueba!=='fin'&&estadoPrueba!=='error'?'…':'▶ Probar'}</button>
+      <button class="b" onclick="editar('${p.id}')">✎ Editar</button>
+      ${p.id!==S.activo?`<button class="b p" onclick="activar('${p.id}')">Usar</button>`:''}
+    </div></div>`).join('')}`}
+
+function activar(id){J('activarPerfil',id);S.activo=id;pintar()}
+function probarId(id){const p=S.perfiles.find(x=>x.id===id);if(p)lanzarPrueba(p)}
+function lanzarPrueba(p){if(estadoPrueba==='sintetizando'||estadoPrueba==='sonando'){J('parar');return}
+  estadoPrueba='sintetizando';window._errPrueba='';J('probar',JSON.stringify(p),textoPrueba,idiomaPrueba);editando?pintarHoja():pintar()}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function aleatoria(){const p=nuevoPerfil();const n=S.perfiles.filter(x=>/^Aleatoria/.test(x.nombre)).length+1;p.nombre='Aleatoria '+n;
+  p.tamano=Math.round(rnd(-8,8)*2)/2;p.tono=+rnd(.8,1.3).toFixed(2);p.velocidad=+rnd(.88,1.15).toFixed(2);
+  if(Math.random()<.35){p.robot=+rnd(.3,.9).toFixed(2);p.robotHz=Math.round(rnd(35,120))}
+  if(Math.random()<.3){p.distorsion=+rnd(.1,.5).toFixed(2)}
+  if(Math.random()<.3){p.bits=Math.round(rnd(7,12))}
+  if(Math.random()<.3){p.pasoAlto=Math.round(rnd(150,500)/10)*10;p.pasoBajo=Math.round(rnd(2800,5000)/100)*100}
+  if(Math.random()<.4){p.coro=+rnd(.2,.7).toFixed(2)}
+  if(Math.random()<.4){p.reverbMezcla=+rnd(.15,.55).toFixed(2);p.reverbSala=+rnd(.3,1).toFixed(2)}
+  if(Math.random()<.3){p.ecoMezcla=+rnd(.2,.5).toFixed(2);p.ecoRep=+rnd(.25,.6).toFixed(2);p.ecoMs=Math.round(rnd(120,500)/10)*10}
+  editar(null,p)}
+
+// ---------------------------------------------------------------- editor de voz (hoja)
+function editar(id,pre){editando=pre?pre:(id?JSON.parse(JSON.stringify(S.perfiles.find(x=>x.id===id))):nuevoPerfil());
+  NUM.forEach(c=>{if(editando[c.k]===undefined)editando[c.k]=c.d});
+  vocesBase=[];J('vocesBase',idiomaPrueba);$('#hoja').classList.add('on');pintarHoja()}
+function cerrarEditor(){J('parar');editando=null;estadoPrueba='fin';$('#hoja').classList.remove('on');pintar()}
+function pintarHoja(){if(!editando)return;const p=editando;const h=$('#hoja');const y=h.scrollTop;
+  const existe=S.perfiles.some(x=>x.id===p.id);
+  const sl=c=>`<div class="ctl"><label>${c.t}<span id="v_${c.k}">${c.f(val(p,c))}</span></label>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.st}" value="${val(p,c)}" oninput="cambia('${c.k}',this.value)"></div>`;
+  const grupos=CTRL.map(c=>c.g?`<h2>${c.g}</h2>`:sl(c)).join('');
+  const ocupado=estadoPrueba==='sintetizando'||estadoPrueba==='sonando';
+  const otras=S.perfiles.filter(x=>x.id!==p.id);
+  h.innerHTML=`<div class="fila sep"><h1>${existe?'Editar voz':'Nueva voz'}</h1><button class="b" onclick="cerrarEditor()">✕ Cerrar</button></div>
+  <div class="ctl"><label>Nombre</label><input type="text" value="${esc(p.nombre)}" oninput="editando.nombre=this.value"></div>
+  <div class="ctl"><label>Voz del motor base</label><select onchange="editando.vozBase=this.value">
+    <option value="">Automática para el idioma</option>
+    ${vocesBase.map(v=>`<option value="${esc(v.name)}" ${v.name===p.vozBase?'selected':''}>${esc(v.name)} · ${v.locale}${v.red?' (red)':''}</option>`).join('')}</select>
+    <p class="peq mut">Cada voz base suena distinta (hombre, mujer, acento); los efectos se aplican encima.</p></div>
+  <div class="card"><div class="ctl"><label>Texto de prueba</label><input type="text" value="${esc(textoPrueba)}" oninput="textoPrueba=this.value"></div>
+    <div class="ctl"><label>Idioma de prueba</label><select onchange="idiomaPrueba=this.value;vocesBase=[];J('vocesBase',idiomaPrueba)">
+      ${['es-ES','es-MX','es-US','en-US','en-GB','ca-ES','fr-FR','de-DE','it-IT','pt-PT'].map(l=>`<option ${l===idiomaPrueba?'selected':''}>${l}</option>`).join('')}</select></div>
+    <button class="b p" style="width:100%" onclick="lanzarPrueba(editando)">${estadoPrueba==='sintetizando'?'Generando…':estadoPrueba==='sonando'?'■ Parar':'▶ Probar'}</button>
+    ${estadoPrueba==='error'?`<div class="msg mal">${esc(window._errPrueba||'Error')}</div>`:''}</div>
+  ${grupos}
+  ${otras.length?`<h2>Mezclar con otra voz</h2><div class="card"><select id="mezA">${otras.map(x=>`<option value="${x.id}">${esc(x.nombre)}</option>`).join('')}</select>
+    <div class="ctl"><label>Proporción de la otra voz<span id="mezV">50%</span></label><input id="mezT" type="range" min="0" max="1" step="0.05" value="0.5" oninput="$('#mezV').textContent=Math.round(this.value*100)+'%'"></div>
+    <button class="b" onclick="mezclar()">Crear voz mezclada</button></div>`:''}
+  <div class="fila w" style="margin-top:18px">
+    <button class="b p" onclick="guardarEditor()">Guardar</button>
+    <button class="b" onclick="restablecer()">Restablecer ajustes</button>
+    ${existe?`<button class="b r" onclick="borrarEditor()">Borrar</button>`:''}</div>`;
+  h.scrollTop=y}
+function cambia(k,v){const c=NUM.find(x=>x.k===k);editando[k]=(k==='bits'||k==='reduccion'||k==='ecoMs')?parseInt(v):parseFloat(v);const e=$('#v_'+k);if(e)e.textContent=c.f(editando[k])}
+function restablecer(){NUM.forEach(c=>editando[c.k]=c.d);pintarHoja()}
+function guardarEditor(){if(!editando.nombre.trim())editando.nombre='Voz sin nombre';J('guardarPerfil',JSON.stringify(editando));cerrarEditor();refrescar()}
+function borrarEditor(){if(S.perfiles.length<=1){alert('Tiene que quedar al menos una voz.');return}
+  if(confirm('¿Borrar «'+editando.nombre+'»?')){J('borrarPerfil',editando.id);cerrarEditor();refrescar()}}
+function mezclar(){const o=S.perfiles.find(x=>x.id===$('#mezA').value);const t=parseFloat($('#mezT').value);if(!o)return;
+  const m=JSON.parse(JSON.stringify(editando));m.id='p'+Date.now().toString(36);m.nombre=editando.nombre+' + '+o.nombre;
+  NUM.forEach(c=>{let a=val(editando,c),b=val(o,c),r=a+(b-a)*t;if(c.k==='bits'||c.k==='reduccion'||c.k==='ecoMs')r=Math.round(r);else r=Math.round(r*100)/100;m[c.k]=r});
+  if(t>=.5)m.vozBase=o.vozBase||'';editando=m;pintarHoja()}
+
+// ---------------------------------------------------------------- pestaña MI VOZ
+function cargarDataset(){const f=J('frases');if(f&&f.base)frases=f.base.concat(f.propias||[]);
+  const d=J('datasetEstado');grabadas={};if(d&&d.grabadas){d.grabadas.forEach(g=>grabadas[g.idx]=g.seg);minutos=d.minutos}
+  if(cur>=frases.length)cur=0}
+function vMiVoz(){const n=Object.keys(grabadas).length;const obj=30;
+  if(!frases.length)cargarDataset();
+  const propias=V.frasesPropiasTexto?V.frasesPropiasTexto():'';
+  const tieneRec=!!grabadas[cur];
+  return `<h1>Mi voz</h1><p class="mut peq">Graba frases para crear un dataset con tu voz. Ve a un sitio silencioso, micro a un palmo, y lee con naturalidad.</p>
+  <div class="card"><div class="fila sep"><span>${n} frases · ${minutos.toFixed(1)} min</span><span class="mut">objetivo ≥ ${obj} min</span></div>
+    <div class="barra" style="margin-top:6px"><i style="width:${Math.min(100,minutos/obj*100)}%"></i></div></div>
+  <div class="card"><div class="fila sep peq mut"><span>Frase ${cur+1} de ${frases.length}</span>${tieneRec?'<span class="chip ok">✓ grabada</span>':''}</div>
+    <div class="frase">${esc(frases[cur]||'No hay frases')}</div>
+    <div class="medidor" id="med"><i></i></div>
+    <button class="rec ${grabando?'on':''}" onclick="alternarGrab()">${grabando?'■ Parar':'● Grabar'}</button>
+    ${msgGrab?`<div class="msg ${msgGrab.t}">${esc(msgGrab.m)}</div>`:''}
+    <div class="fila sep"><button class="b" ${grabando?'disabled':''} onclick="mover(-1)">◀</button>
+      <button class="b" ${grabando||!tieneRec?'disabled':''} onclick="J('escuchar',cur)">▶ Escuchar</button>
+      <button class="b r" ${grabando||!tieneRec?'disabled':''} onclick="borrarGrab()">Borrar</button>
+      <button class="b" ${grabando?'disabled':''} onclick="mover(1)">▶</button></div></div>
+  <h2>Todas las frases</h2><div class="lista">${frases.map((f,i)=>`<div class="${i===cur?'cur':''}" onclick="${grabando?'':'saltar('+i+')'}"><span>${grabadas[i]?'✓':'·'}</span><span>${esc(f)}</span></div>`).join('')}</div>
+  <h2>Añadir mis propias frases</h2><p class="peq mut">Una por línea. Para una voz buena hacen falta unas 400 frases o más: pega aquí textos que quieras leer (cuentos, artículos, lo que sea, en frases normales).</p>
+  <textarea id="propias" placeholder="Una frase por línea">${esc(propias)}</textarea>
+  <div class="fila" style="margin-top:8px"><button class="b" onclick="guardarPropias()">Guardar frases</button></div>
+  <h2>Exportar</h2>${msgExp?`<div class="msg ${msgExp.t}">${esc(msgExp.m)}</div>`:''}
+  <button class="b p" style="width:100%" onclick="exportar()">Guardar dataset (.zip)</button>
+  <p class="peq mut">El ZIP lleva los audios (22 050 Hz, mono, sin silencios) y el archivo de textos, listo para entrenar. Siguiente paso: pestaña «Entrenar».</p>`}
+function mover(d){cur=Math.max(0,Math.min(frases.length-1,cur+d));msgGrab=null;pintar()}
+function saltar(i){cur=i;msgGrab=null;pintar();$('#main').scrollTo(0,0)}
+function alternarGrab(){
+  if(!grabando){const r=J('grabarIniciar',cur,frases[cur]||'');
+    if(r==='ok'){grabando=true;msgGrab=null}else if(r==='permiso'){msgGrab={t:'av',m:'Concede el permiso de micrófono y vuelve a pulsar Grabar.'}}else msgGrab={t:'mal',m:String(r).replace(/^error:/,'')};pintar()}
+  else{J('grabarParar');msgGrab={t:'av',m:'Procesando…'};pintar()}}
+function borrarGrab(){J('borrarGrabacion',cur);delete grabadas[cur];cargarDataset();msgGrab=null;pintar()}
+function guardarPropias(){J('guardarFrasesPropias',$('#propias').value);cargarDataset();msgGrab={t:'ok',m:'Frases guardadas.'};pintar()}
+function exportar(){msgExp=null;const r=J('exportarDataset');if(String(r).startsWith('error:')){msgExp={t:'mal',m:r.slice(6)};pintar()}}
+
+// ---------------------------------------------------------------- pestaña ENTRENAR
+function vEntrenar(){const n=Object.keys(grabadas).length;
+  return `<h1>Entrenar tu voz</h1><p class="mut peq">El entrenamiento es pesado y se hace en la nube con GPU gratuita (Colab o Kaggle). Desde el móvil, estos son los pasos:</p>
+  <ol class="pasos">
+   <li><b>Graba</b> en «Mi voz» (ahora tienes ${n} frases, ${minutos.toFixed(1)} min). Para una voz reconocible: 30–60 min o más.</li>
+   <li><b>Guarda el dataset</b> (.zip) desde «Mi voz».</li>
+   <li><b>Abre Colab o Kaggle</b> y sube el ZIP. Si Google no te deja iniciar sesión dentro de Optimo, usa el botón «versión de escritorio» o abre en el navegador normal.</li>
+   <li><b>Entrena</b> con un cuaderno de Piper (ajuste fino de una voz en español) y descarga el modelo <code>.onnx</code> y su <code>.onnx.json</code>.</li></ol>
+  <label class="fila peq" style="margin:10px 0"><input type="checkbox" ${abrirEnOptimo?'checked':''} ${S.optimo?'':'disabled'} onchange="abrirEnOptimo=this.checked"> Abrir enlaces en Optimo ${S.optimo?'':'(no está instalado)'}</label>
+  <div class="fila w"><button class="b p" onclick="abrir('https://colab.research.google.com/')">Abrir Colab</button>
+    <button class="b p" onclick="abrir('https://www.kaggle.com/code')">Abrir Kaggle</button>
+    <button class="b" onclick="abrir('https://huggingface.co/rhasspy/piper-voices')">Voces Piper</button></div>
+  <div class="msg av" style="margin-top:16px"><b>Estado de esta versión.</b> La app ya crea voces con efectos y funciona como motor del sistema, y ya prepara tu dataset. Falta el último eslabón: cargar tu modelo entrenado (<code>.onnx</code>) y hablar con él dentro de la app. Lo siguiente es añadir ese motor neuronal; hasta entonces tu voz entrenada no se puede usar aquí.</div>`}
+function abrir(u){J('abrirUrl',u,!!(abrirEnOptimo&&S.optimo))}
+
+// ---------------------------------------------------------------- pestaña AJUSTES
+function vAjustes(){
+  const soyDef=S.motorDefecto===S.miPaquete;
+  const est={ok:['ok','funciona'],iniciando:['av','arrancando…'],error:['mal','no arranca'],ninguno:['mal','ninguno instalado']}[S.motorEstado]||['av','?'];
+  return `<h1>Ajustes</h1>
+  <h2>Leer con estas voces en Optimo y otras apps</h2>
+  <div class="card"><div class="msg ${soyDef?'ok':'av'}">${soyDef?'✓ Optimo Voces es el motor de voz predeterminado del móvil. El modo lectura de Optimo (y cualquier app que lea en voz alta) ya lo usa.':'Ahora mismo el motor predeterminado es otro. Para que Optimo lea con tus voces, elige «Optimo Voces» como motor preferido.'}</div>
+    <button class="b p" style="width:100%" onclick="J('ajustesVozSistema')">Abrir ajustes de texto a voz del móvil</button>
+    <p class="peq mut">Ajustes > Sistema > Idioma y entrada > Salida de texto a voz > Motor preferido. La voz que se usa al leer es la marcada con ✓ en la pestaña «Voces»; la velocidad de lectura la sigue marcando la app que lee.</p></div>
+  <h2>Motor base</h2>
+  <div class="card"><p class="peq mut">Optimo Voces no habla por sí solo: pide el habla a otro motor instalado y le añade tus ajustes y efectos.</p>
+    <select onchange="J('elegirMotor',this.value);setTimeout(refrescar,1500)">
+      ${S.motores.length?S.motores.map(m=>`<option value="${esc(m.pkg)}" ${m.pkg===S.motorBase?'selected':''}>${esc(m.nombre)}</option>`).join(''):'<option>(ninguno instalado)</option>'}</select>
+    <p class="peq">Estado: <span class="chip ${est[0]}">${est[1]}</span></p></div>
+  <p class="peq mut">Optimo Voces ${esc(S.version||'')}</p>`}
+
+// ---------------------------------------------------------------- arranque
+refrescar();
+</script>
+</body>
+</html>
