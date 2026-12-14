@@ -1,0 +1,52 @@
+package com.optimo.voces
+
+/**
+ * Una voz = motor base + (opcionalmente) una voz concreta de ese motor + ajustes + cadena de efectos.
+ * Cada valor tiene un "neutro" que no cambia nada, así que un perfil recién creado suena como la voz base.
+ * Lógica pura (sin Android): se prueba en el ordenador.
+ */
+class Perfil(
+    var id: String = "",
+    var nombre: String = "Voz nueva",
+    /** Nombre de la voz del motor base (p. ej. "es-es-x-eed-local"). Vacío = la que elija el motor para el idioma. */
+    var vozBase: String = "",
+
+    // ---- Ritmo y tono ----
+    var velocidad: Float = 1f,      // 0,5..2   ritmo de lectura
+    var tono: Float = 1f,           // 0,5..2   tono del motor base (conserva el timbre)
+    var tamano: Float = 0f,         // -12..12  semitonos: cambia tono y timbre a la vez ("tamaño de garganta")
+    var volumen: Float = 1f,        // 0,2..2
+
+    // ---- Filtros ----
+    var pasoAlto: Float = 0f,       // Hz, 0 = apagado (quita graves)
+    var pasoBajo: Float = 0f,       // Hz, 0 = apagado (quita agudos)
+
+    // ---- Carácter ----
+    var distorsion: Float = 0f,     // 0..1
+    var bits: Int = 16,             // 4..16   (16 = apagado)
+    var reduccion: Int = 1,         // 1..16   (1 = apagado) baja la frecuencia de muestreo
+    var robot: Float = 0f,          // 0..1    mezcla de modulación en anillo
+    var robotHz: Float = 60f,       // 20..400
+    var coro: Float = 0f,           // 0..1
+
+    // ---- Eco ----
+    var ecoMs: Int = 250,           // 50..1000
+    var ecoRep: Float = 0f,         // 0..0,9  repeticiones (realimentación)
+    var ecoMezcla: Float = 0f,      // 0..1
+
+    // ---- Reverberación ----
+    var reverbSala: Float = 0.5f,   // 0..1 tamaño
+    var reverbAmort: Float = 0.5f,  // 0..1 amortiguación de agudos
+    var reverbMezcla: Float = 0f    // 0..1
+) {
+    fun copia(): Perfil = Perfil(
+        id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
+        robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla
+    )
+
+    /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
+    fun sinEfectos(): Boolean =
+        Math.abs(tamano) < 0.01f && pasoAlto <= 0f && pasoBajo <= 0f && distorsion < 0.01f && bits >= 16 &&
+            reduccion <= 1 && robot < 0.01f && coro < 0.01f && (ecoMezcla < 0.01f || ecoRep < 0.01f) &&
+            reverbMezcla < 0.01f && Math.abs(volumen - 1f) < 0.01f
+}
