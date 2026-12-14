@@ -24,7 +24,7 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
 - `Perfil, Wav, Efectos, AudioUtil, Dataset, Fonemas`: lógica pura (sin Android), probada en el ordenador.
 - `Motor, Neuronal, Modelos, Sintesis, ServicioVoz, ActividadesTts`: motores de voz. `Grabador, Reproductor`: audio.
 - `Puente, MainActivity`: WebView + puente JS (solo contenido propio, enlaces externos fuera).
-- `assets/frases/es.txt`: frases para grabar (editable).
+- `assets/frases/es.txt`: ~1050 frases para grabar (editable; las 121 primeras no han cambiado, así que las grabaciones antiguas siguen valiendo).
 
 ## Entrenamiento
 `colab/entrenar_voz_piper.ipynb`: cuaderno de Colab para el ajuste fino con Piper (piper1-gpl, `piper_tts.train`), hecho a partir de su guía TRAINING.md. Se abre desde la app con una URL de Colab->GitHub (constante `CUADERNO` en `assets/estudio/index.html`; asume el repo c4rp3di/fusion-optimo-voces, ruta proyecto-android/colab/). Sin probar de punta a punta.
