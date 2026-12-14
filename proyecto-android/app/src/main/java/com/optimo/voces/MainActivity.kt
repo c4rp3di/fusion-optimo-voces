@@ -101,10 +101,36 @@ class MainActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == ELEGIR_MODELO) {
+            val uris = ArrayList<Uri>()
+            val clip = data?.clipData
+            if (resultCode == RESULT_OK && clip != null) {
+                for (k in 0 until clip.itemCount) uris.add(clip.getItemAt(k).uri)
+            } else if (resultCode == RESULT_OK && data?.data != null) {
+                uris.add(data.data!!)
+            }
+            if (uris.isEmpty()) puente?.emitir("modeloImportado", JSONObject().put("ok", false).put("msg", "Cancelado."))
+            else puente?.copiarModelos(uris)
+            return
+        }
         if (requestCode == CREAR_ZIP) {
             val uri: Uri? = data?.data
             if (resultCode == RESULT_OK && uri != null) puente?.escribirZip(uri)
             else puente?.emitir("exportado", JSONObject().put("ok", false).put("msg", "Cancelado."))
+        }
+    }
+
+    // ------------------------------------------------------------------ importar un modelo
+
+    fun pedirModelos() {
+        val i = Intent(Intent.ACTION_OPEN_DOCUMENT)
+        i.addCategory(Intent.CATEGORY_OPENABLE)
+        i.type = "*/*"
+        i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+        try {
+            startActivityForResult(i, ELEGIR_MODELO)
+        } catch (e: ActivityNotFoundException) {
+            puente?.emitir("modeloImportado", JSONObject().put("ok", false).put("msg", "Este móvil no tiene selector de archivos."))
         }
     }
 
@@ -150,5 +176,6 @@ class MainActivity : Activity() {
     companion object {
         private const val PEDIR_MIC = 11
         private const val CREAR_ZIP = 12
+        private const val ELEGIR_MODELO = 13
     }
 }
