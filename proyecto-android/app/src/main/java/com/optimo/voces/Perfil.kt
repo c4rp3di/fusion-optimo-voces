@@ -37,11 +37,15 @@ class Perfil(
     // ---- Reverberación ----
     var reverbSala: Float = 0.5f,   // 0..1 tamaño
     var reverbAmort: Float = 0.5f,  // 0..1 amortiguación de agudos
-    var reverbMezcla: Float = 0f    // 0..1
+    var reverbMezcla: Float = 0f,   // 0..1
+
+    // ---- Motor ----
+    /** Id de un modelo neuronal importado (.onnx de Piper). Vacío = habla el motor base del sistema. */
+    var modelo: String = ""
 ) {
     fun copia(): Perfil = Perfil(
         id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
-        robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla
+        robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo
     )
 
     /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
