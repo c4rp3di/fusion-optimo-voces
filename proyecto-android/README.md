@@ -1,4 +1,4 @@
-# Optimo Voces 1.0.0
+# Optimo Voces 1.0.1
 
 Motor de texto a voz del sistema + estudio para crear voces. Paquete `com.optimo.voces`. Compila con Fusion (misma
 combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk 26; única dependencia: androidx.webkit).
