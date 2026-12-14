@@ -1,4 +1,4 @@
-# Optimo Voces 1.1.0
+# Optimo Voces 1.2.0
 
 Motor de texto a voz del sistema + estudio para crear voces. Paquete `com.optimo.voces`. Compila con Fusion (misma
 combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk 26; única dependencia: androidx.webkit).
@@ -12,12 +12,17 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
   dataset de tu voz y exportarlo en ZIP (LJSpeech/Piper), enlaces a Colab/Kaggle (en Optimo si está instalado).
   El HTML también se puede abrir suelto en un navegador (usa un puente de mentira) para editarlo en Fusion.
 
-## Pendiente (siguiente versión)
-- Motor neuronal en el móvil (ONNX Runtime + fonemizador) para hablar con el modelo `.onnx` entrenado en Colab.
+## Motor neuronal (nuevo en 1.2.0)
+- Ejecuta modelos de Piper (`.onnx` + `.onnx.json`) con ONNX Runtime (solo arm64-v8a). Se importan desde la pestaña «Entrenar»
+  y se eligen en el editor de una voz («Motor de voz»); los efectos y la velocidad siguen funcionando encima.
+- `Fonemas.kt`: texto español -> fonemas IPA por reglas (con números y símbolos a palabras). El dataset exportado lleva
+  `metadata_fonemas.csv` con esos mismos fonemas; el cuaderno entrena con `--data.phoneme_type text`, así entrenamiento y móvil
+  coinciden. Los ids de entrada siguen el esquema de Piper: BOS, (fonema, PAD)*, EOS.
+- Sin probar en un móvil real todavía: el entrenamiento, la importación y la voz neuronal son lo primero a verificar.
 
 ## Estructura
-- `Perfil, Wav, Efectos, AudioUtil, Dataset`: lógica pura (sin Android), probada en el ordenador.
-- `Motor, Sintesis, ServicioVoz, ActividadesTts`: motor del sistema. `Grabador, Reproductor`: audio.
+- `Perfil, Wav, Efectos, AudioUtil, Dataset, Fonemas`: lógica pura (sin Android), probada en el ordenador.
+- `Motor, Neuronal, Modelos, Sintesis, ServicioVoz, ActividadesTts`: motores de voz. `Grabador, Reproductor`: audio.
 - `Puente, MainActivity`: WebView + puente JS (solo contenido propio, enlaces externos fuera).
 - `assets/frases/es.txt`: frases para grabar (editable).
 
