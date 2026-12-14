@@ -265,13 +265,17 @@ function vEntrenar(){const n=Object.keys(grabadas).length;
   <ol class="pasos">
    <li><b>Graba</b> en «Mi voz» (ahora tienes ${n} frases, ${minutos.toFixed(1)} min). Para una voz reconocible: 30–60 min o más.</li>
    <li><b>Guarda el dataset</b> (.zip) desde «Mi voz».</li>
-   <li><b>Abre Colab o Kaggle</b> y sube el ZIP. Si Google no te deja iniciar sesión dentro de Optimo, usa el botón «versión de escritorio» o abre en el navegador normal.</li>
-   <li><b>Entrena</b> con un cuaderno de Piper (ajuste fino de una voz en español) y descarga el modelo <code>.onnx</code> y su <code>.onnx.json</code>.</li></ol>
+   <li><b>Abre el cuaderno de entrenamiento</b> en Colab (botón de abajo), elige entorno con <b>GPU</b> y ejecuta las celdas en orden; en la celda 3 sube el ZIP. Si Google no te deja iniciar sesión dentro de Optimo, usa «versión de escritorio» o el navegador normal.</li>
+   <li><b>Entrena</b>: es un ajuste fino de una voz de Piper (guía oficial). Con Google Drive activado puedes continuar otro día si Colab corta la sesión.</li>
+   <li><b>Descarga</b> el modelo <code>.onnx</code> y su <code>.onnx.json</code> (celda 7).</li></ol>
   <label class="fila peq" style="margin:10px 0"><input type="checkbox" ${abrirEnOptimo?'checked':''} ${S.optimo?'':'disabled'} onchange="abrirEnOptimo=this.checked"> Abrir enlaces en Optimo ${S.optimo?'':'(no está instalado)'}</label>
-  <div class="fila w"><button class="b p" onclick="abrir('https://colab.research.google.com/')">Abrir Colab</button>
+  <div class="fila w"><button class="b p" onclick="abrir(CUADERNO)">Abrir cuaderno en Colab</button>
+    <button class="b" onclick="abrir('https://colab.research.google.com/')">Colab</button>
     <button class="b p" onclick="abrir('https://www.kaggle.com/code')">Abrir Kaggle</button>
     <button class="b" onclick="abrir('https://huggingface.co/rhasspy/piper-voices')">Voces Piper</button></div>
   <div class="msg av" style="margin-top:16px"><b>Estado de esta versión.</b> La app ya crea voces con efectos y funciona como motor del sistema, y ya prepara tu dataset. Falta el último eslabón: cargar tu modelo entrenado (<code>.onnx</code>) y hablar con él dentro de la app. Lo siguiente es añadir ese motor neuronal; hasta entonces tu voz entrenada no se puede usar aquí.</div>`}
+// El cuaderno vive en el repositorio de GitHub del proyecto (carpeta colab/). Si cambias de repositorio o de ruta, edita esta línea.
+const CUADERNO='https://colab.research.google.com/github/c4rp3di/fusion-optimo-voces/blob/main/proyecto-android/colab/entrenar_voz_piper.ipynb';
 function abrir(u){J('abrirUrl',u,!!(abrirEnOptimo&&S.optimo))}
 
 // ---------------------------------------------------------------- pestaña AJUSTES
