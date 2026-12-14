@@ -53,6 +53,9 @@ class Puente(private val act: MainActivity, private val web: WebView) {
         o.put("motorEstado", Motor.estado())
         o.put("motorDefecto", Settings.Secure.getString(act.contentResolver, "tts_default_synth") ?: "")
         o.put("miPaquete", act.packageName)
+        val mods = JSONArray()
+        for (m in Modelos.lista()) mods.put(m)
+        o.put("modelos", mods)
         o.put("optimo", instalada("com.optimo.navegador"))
         return o.toString()
     }
@@ -112,7 +115,7 @@ class Puente(private val act: MainActivity, private val web: WebView) {
             if (cancelarPrueba) {
                 emitir("prueba", JSONObject().put("estado", "fin"))
             } else if (!hubo || fm == 0) {
-                val msg = when (Motor.estado()) {
+                val msg = if (perfil.modelo.isNotEmpty() && Neuronal.ultimoError.isNotEmpty()) Neuronal.ultimoError else when (Motor.estado()) {
                     "ninguno" -> "No hay ningún motor de voz base instalado (instala Voz de Google u otro)."
                     "error" -> "El motor base no arrancó. Elige otro en Ajustes."
                     else -> "No se pudo generar la voz (¿idioma no disponible en el motor base?)."
@@ -243,11 +246,31 @@ class Puente(private val act: MainActivity, private val web: WebView) {
             try {
                 val salida = act.contentResolver.openOutputStream(uri)
                 if (salida == null) throw IllegalStateException("No se pudo abrir el archivo de destino")
-                salida.use { ds.exportarZip(it) }
+                salida.use { ds.exportarZip(it) { t -> Fonemas.fonemizar(t) } }
                 emitir("exportado", JSONObject().put("ok", true).put("msg", "Dataset guardado."))
             } catch (e: Exception) {
                 emitir("exportado", JSONObject().put("ok", false).put("msg", "No se pudo guardar: " + e.message))
             }
+        }.start()
+    }
+
+    // ------------------------------------------------------------------ modelos neuronales
+
+    @JavascriptInterface
+    fun importarModelo(): String { ui.post { act.pedirModelos() }; return "ok" }
+
+    @JavascriptInterface
+    fun borrarModelo(id: String): String { Modelos.borrar(id); return "ok" }
+
+    /** Los fonemas que la app saca de un texto (sirve para comprobar la pronunciación). */
+    @JavascriptInterface
+    fun fonemas(texto: String): String = Fonemas.fonemizar(texto)
+
+    /** Lo llama MainActivity cuando el usuario eligió los archivos del modelo. */
+    fun copiarModelos(uris: List<android.net.Uri>) {
+        Thread {
+            val r = Modelos.importar(uris)
+            emitir("modeloImportado", JSONObject().put("ok", r.first).put("msg", r.second))
         }.start()
     }
 
