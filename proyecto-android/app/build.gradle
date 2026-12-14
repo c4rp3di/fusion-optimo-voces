@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.optimo.voces'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.optimo.voces'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    // Firma propia: el workflow de Fusion genera apk-build/debug.keystore la primera vez que
+    // compila en el repositorio de ESTE proyecto y lo conserva, asi que la firma queda fija entre builds
+    // (mismo patron que Optimo).
+    signingConfigs {
+        debug {
+            storeFile file("../apk-build/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// Una sola dependencia (la misma que ya usa Optimo): androidx.webkit, para servir el estudio (HTML) desde assets con origen https seguro.
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
