@@ -24,12 +24,14 @@ object Sintesis {
         val razon = Efectos.razon(p).toFloat()
         val ritmo = p.velocidad * velocidadPeticion / razon
         val tono = p.tono * tonoPeticion
+        val neuronal: Neuronal? = if (p.modelo.isNotEmpty()) (Neuronal.obtener(p.modelo) ?: return false) else null
         val enc = Efectos.Encadenador()
         var fm = 0
         var salio = false
         for (t in trozos) {
             if (cancelado()) return true
-            val pcm = Motor.sintetizar(t, loc, p.vozBase, ritmo, tono, cancelado) ?: continue
+            val pcm = (if (neuronal != null) neuronal.sintetizar(t, ritmo, cancelado)
+                       else Motor.sintetizar(t, loc, p.vozBase, ritmo, tono, cancelado)) ?: continue
             fm = pcm.fm
             val listo = enc.agregar(Efectos.procesar(pcm.datos, pcm.fm, p))
             if (listo.isNotEmpty()) {
