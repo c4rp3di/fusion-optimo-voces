@@ -68,16 +68,18 @@ class Dataset(private val raiz: File) {
 
     /** Escribe un ZIP con wavs/, metadata.csv (archivo.wav|texto), metadata_ljspeech.csv (id|texto|texto) y LEEME.txt. */
     @Synchronized
-    fun exportarZip(salida: OutputStream) {
+    fun exportarZip(salida: OutputStream, fonemizar: ((String) -> String)? = null) {
         val lista = listar()
         val z = ZipOutputStream(salida)
         val csv = StringBuilder()
         val lj = StringBuilder()
+        val fon = StringBuilder()
         for (g in lista) {
             val n = nombre(g.idx)
             val t = limpiar(g.texto)
             csv.append(n).append(".wav|").append(t).append('\n')
             lj.append(n).append('|').append(t).append('|').append(t).append('\n')
+            if (fonemizar != null) fon.append(n).append(".wav|").append(limpiar(fonemizar(t))).append('\n')
             z.putNextEntry(ZipEntry("wavs/$n.wav"))
             z.write(File(wavs, "$n.wav").readBytes())
             z.closeEntry()
@@ -87,12 +89,14 @@ class Dataset(private val raiz: File) {
         }
         texto("metadata.csv", csv.toString())
         texto("metadata_ljspeech.csv", lj.toString())
+        if (fonemizar != null) texto("metadata_fonemas.csv", fon.toString())
         texto(
             "LEEME.txt",
             "Dataset de voz generado con Optimo Voces\n" +
                 "- wavs/: ${lista.size} grabaciones, 22050 Hz, mono, 16 bits, sin silencios largos.\n" +
                 "- metadata.csv: archivo.wav|texto   (formato de Piper)\n" +
                 "- metadata_ljspeech.csv: id|texto|texto   (formato LJSpeech clásico, por si tu entrenador lo pide así)\n" +
+                "- metadata_fonemas.csv: archivo.wav|fonemas IPA (los mismos que usa la app en el móvil; entrena con --data.phoneme_type text)\n" +
                 "Sube este ZIP a Colab/Kaggle y descomprímelo allí. Idioma: español.\n"
         )
         z.finish()
