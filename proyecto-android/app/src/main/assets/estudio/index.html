@@ -248,14 +248,16 @@ function vMiVoz(){const n=Object.keys(grabadas).length;const obj=30;
     <div class="fila sep"><button class="b" ${grabando?'disabled':''} onclick="mover(-1)">◀</button>
       <button class="b" ${grabando||!tieneRec?'disabled':''} onclick="J('escuchar',cur)">▶ Escuchar</button>
       <button class="b r" ${grabando||!tieneRec?'disabled':''} onclick="borrarGrab()">Borrar</button>
-      <button class="b" ${grabando?'disabled':''} onclick="mover(1)">▶</button></div></div>
+      <button class="b" ${grabando?'disabled':''} onclick="mover(1)">▶</button></div>
+    <div class="fila" style="margin-top:8px"><button class="b" style="width:100%" ${grabando?'disabled':''} onclick="sinGrabar()">Ir a la siguiente sin grabar</button></div></div>
   <h2>Todas las frases</h2><div class="lista">${frases.map((f,i)=>`<div class="${i===cur?'cur':''}" onclick="${grabando?'':'saltar('+i+')'}"><span>${grabadas[i]?'✓':'·'}</span><span>${esc(f)}</span></div>`).join('')}</div>
-  <h2>Añadir mis propias frases</h2><p class="peq mut">Una por línea. Para una voz buena hacen falta unas 400 frases o más: pega aquí textos que quieras leer (cuentos, artículos, lo que sea, en frases normales).</p>
+  <h2>Añadir mis propias frases</h2><p class="peq mut">La app ya trae unas mil frases variadas. Si quieres más, pega aquí textos que quieras leer (uno por línea, en frases normales). Se añaden al final de la lista.</p>
   <textarea id="propias" placeholder="Una frase por línea">${esc(propias)}</textarea>
   <div class="fila" style="margin-top:8px"><button class="b" onclick="guardarPropias()">Guardar frases</button></div>
   <h2>Exportar</h2>${msgExp?`<div class="msg ${msgExp.t}">${esc(msgExp.m)}</div>`:''}
   <button class="b p" style="width:100%" onclick="exportar()">Guardar dataset (.zip)</button>
   <p class="peq mut">El ZIP lleva los audios (22 050 Hz, mono, sin silencios) y el archivo de textos, listo para entrenar. Siguiente paso: pestaña «Entrenar».</p>`}
+function sinGrabar(){const n=frases.length;for(let k=1;k<=n;k++){const i=(cur+k)%n;if(!grabadas[i]){cur=i;msgGrab=null;pintar();return}}msgGrab={t:'ok',m:'¡Todas las frases están grabadas!'};pintar()}
 function mover(d){cur=Math.max(0,Math.min(frases.length-1,cur+d));msgGrab=null;pintar()}
 function saltar(i){cur=i;msgGrab=null;pintar();$('#main').scrollTo(0,0)}
 function alternarGrab(){
