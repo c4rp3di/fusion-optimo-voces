@@ -54,10 +54,10 @@ ol.pasos{padding-left:20px}ol.pasos li{margin:8px 0}
 // ---------------------------------------------------------------------------------------------
 if(!window.Voces){(function(){
   const PS=[{id:'natural',nombre:'Natural'},{id:'robot',nombre:'Robot',robot:.85,bits:12,coro:.3},{id:'cueva',nombre:'Cueva',reverbMezcla:.6,reverbSala:1,ecoMezcla:.35,ecoRep:.45}];
-  let rec=[0,1,2],t=null,L='';
+  let rec=[0,1,2],t=null,L='';const MODS=[];
   const ev=(n,d)=>setTimeout(()=>window.alEvento&&window.alEvento(n,JSON.stringify(d)),50);
   window.Voces={
-    estado:()=>JSON.stringify({version:'demo',perfiles:PS,activo:'natural',motores:[{pkg:'com.google.android.tts',nombre:'Voz de Google'}],motorBase:'com.google.android.tts',motorEstado:'ok',motorDefecto:'com.google.android.tts',miPaquete:'com.optimo.voces',optimo:true}),
+    estado:()=>JSON.stringify({version:'demo',modelos:MODS,perfiles:PS,activo:'natural',motores:[{pkg:'com.google.android.tts',nombre:'Voz de Google'}],motorBase:'com.google.android.tts',motorEstado:'ok',motorDefecto:'com.google.android.tts',miPaquete:'com.optimo.voces',optimo:true}),
     guardarPerfil:j=>{const p=JSON.parse(j);const i=PS.findIndex(x=>x.id===p.id);i<0?PS.push(p):PS[i]=p;return 'ok'},
     borrarPerfil:id=>{const i=PS.findIndex(x=>x.id===id);if(i>=0&&PS.length>1)PS.splice(i,1);return 'ok'},
     activarPerfil:()=>'ok',elegirMotor:()=>'ok',
@@ -71,6 +71,7 @@ if(!window.Voces){(function(){
     grabarParar:()=>{clearInterval(t);setTimeout(()=>{ev('grabada',{idx:0,seg:3.1,pico:.9,aviso:'',guardada:true,minutos:.2})},300);return 'ok'},
     escuchar:()=>'ok',borrarGrabacion:()=>'ok',
     exportarDataset:()=>{ev('exportado',{ok:true,msg:'Dataset guardado (demo).'});return 'ok'},
+    importarModelo:()=>{MODS.push('es_ES-mi_voz-medium');ev('modeloImportado',{ok:true,msg:'Modelo importado (demo).'});return 'ok'},borrarModelo:id=>{MODS.splice(MODS.indexOf(id),1);return 'ok'},fonemas:t=>'ˈola, kˈe tˈal?',
     abrirUrl:u=>{window.open(u);return 'ok'},ajustesVozSistema:()=>'ok'
   };
 })();}
@@ -111,8 +112,9 @@ const NUM=CTRL.filter(c=>c.k);
 const nuevoPerfil=()=>{const p={id:'p'+Date.now().toString(36),nombre:'Voz nueva',vozBase:''};NUM.forEach(c=>p[c.k]=c.d);return p};
 const val=(p,c)=>p[c.k]===undefined?c.d:p[c.k];
 
-let S={perfiles:[],activo:'',motores:[],motorEstado:'',motorDefecto:'',optimo:false};
+let S={perfiles:[],activo:'',modelos:[],motores:[],motorEstado:'',motorDefecto:'',optimo:false};
 let tab='voces',editando=null,estadoPrueba='fin',idiomaPrueba='es-ES',textoPrueba='Hola, esta es una prueba de mi voz.';
+let msgMod=null,fonTexto='Hola, ¿qué tal? Hoy es 14 de diciembre de 2026.',fonSalida='';
 let frases=[],grabadas={},minutos=0,cur=0,grabando=false,nivel=0,msgGrab=null,msgExp=null,vocesBase=[],abrirEnOptimo=true;
 
 function refrescar(){const e=J('estado');if(e&&typeof e==='object')S=e;pintar()}
@@ -127,6 +129,7 @@ window.alEvento=(ev,json)=>{let d={};try{d=JSON.parse(json)}catch(e){}
     if(d.guardada){grabadas[d.idx]=d.seg;msgGrab=d.aviso?{t:'av',m:'Guardada. '+d.aviso}:{t:'ok',m:'Guardada ('+d.seg.toFixed(1)+' s).'};if(!d.aviso&&d.idx===cur&&cur<frases.length-1)cur++}
     else msgGrab={t:'mal',m:d.aviso+' No se ha guardado.'};
     pintar()}
+  else if(ev==='modeloImportado'){msgMod={t:d.ok?'ok':'mal',m:d.msg};refrescar()}
   else if(ev==='exportado'){msgExp={t:d.ok?'ok':'mal',m:d.msg};pintar()}
 };
 
@@ -187,14 +190,18 @@ function editar(id,pre){editando=pre?pre:(id?JSON.parse(JSON.stringify(S.perfile
 function cerrarEditor(){J('parar');editando=null;estadoPrueba='fin';$('#hoja').classList.remove('on');pintar()}
 function pintarHoja(){if(!editando)return;const p=editando;const h=$('#hoja');const y=h.scrollTop;
   const existe=S.perfiles.some(x=>x.id===p.id);
-  const sl=c=>`<div class="ctl"><label>${c.t}<span id="v_${c.k}">${c.f(val(p,c))}</span></label>
+  const sl=c=>(p.modelo&&c.k==='tono')?'':`<div class="ctl"><label>${c.t}<span id="v_${c.k}">${c.f(val(p,c))}</span></label>
     <input type="range" min="${c.min}" max="${c.max}" step="${c.st}" value="${val(p,c)}" oninput="cambia('${c.k}',this.value)"></div>`;
   const grupos=CTRL.map(c=>c.g?`<h2>${c.g}</h2>`:sl(c)).join('');
   const ocupado=estadoPrueba==='sintetizando'||estadoPrueba==='sonando';
   const otras=S.perfiles.filter(x=>x.id!==p.id);
   h.innerHTML=`<div class="fila sep"><h1>${existe?'Editar voz':'Nueva voz'}</h1><button class="b" onclick="cerrarEditor()">✕ Cerrar</button></div>
   <div class="ctl"><label>Nombre</label><input type="text" value="${esc(p.nombre)}" oninput="editando.nombre=this.value"></div>
-  <div class="ctl"><label>Voz del motor base</label><select onchange="editando.vozBase=this.value">
+  <div class="ctl"><label>Motor de voz</label><select onchange="editando.modelo=this.value;pintarHoja()">
+    <option value="">Motor del sistema (Google u otro) + efectos</option>
+    ${(S.modelos||[]).map(m=>`<option value="${esc(m)}" ${m===p.modelo?'selected':''}>Mi modelo: ${esc(m)}</option>`).join('')}</select>
+    ${p.modelo?'<p class="peq mut">Habla tu modelo entrenado. «Tono» y «voz del motor base» no se usan; la velocidad y los efectos sí.</p>':''}</div>
+  <div class="ctl" ${p.modelo?'style="display:none"':''}><label>Voz del motor base</label><select onchange="editando.vozBase=this.value">
     <option value="">Automática para el idioma</option>
     ${vocesBase.map(v=>`<option value="${esc(v.name)}" ${v.name===p.vozBase?'selected':''}>${esc(v.name)} · ${v.locale}${v.red?' (red)':''}</option>`).join('')}</select>
     <p class="peq mut">Cada voz base suena distinta (hombre, mujer, acento); los efectos se aplican encima.</p></div>
@@ -267,15 +274,25 @@ function vEntrenar(){const n=Object.keys(grabadas).length;
    <li><b>Guarda el dataset</b> (.zip) desde «Mi voz».</li>
    <li><b>Abre el cuaderno de entrenamiento</b> en Colab (botón de abajo), elige entorno con <b>GPU</b> y ejecuta las celdas en orden; en la celda 3 sube el ZIP. Si Google no te deja iniciar sesión dentro de Optimo, usa «versión de escritorio» o el navegador normal.</li>
    <li><b>Entrena</b>: es un ajuste fino de una voz de Piper (guía oficial). Con Google Drive activado puedes continuar otro día si Colab corta la sesión.</li>
-   <li><b>Descarga</b> el modelo <code>.onnx</code> y su <code>.onnx.json</code> (celda 7).</li></ol>
+   <li><b>Descarga</b> el modelo <code>.onnx</code> y su <code>.onnx.json</code> (celda 7) e <b>impórtalos</b> más abajo.</li></ol>
   <label class="fila peq" style="margin:10px 0"><input type="checkbox" ${abrirEnOptimo?'checked':''} ${S.optimo?'':'disabled'} onchange="abrirEnOptimo=this.checked"> Abrir enlaces en Optimo ${S.optimo?'':'(no está instalado)'}</label>
   <div class="fila w"><button class="b p" onclick="abrir(CUADERNO)">Abrir cuaderno en Colab</button>
     <button class="b" onclick="abrir('https://colab.research.google.com/')">Colab</button>
     <button class="b p" onclick="abrir('https://www.kaggle.com/code')">Abrir Kaggle</button>
     <button class="b" onclick="abrir('https://huggingface.co/rhasspy/piper-voices')">Voces Piper</button></div>
-  <div class="msg av" style="margin-top:16px"><b>Estado de esta versión.</b> La app ya crea voces con efectos y funciona como motor del sistema, y ya prepara tu dataset. Falta el último eslabón: cargar tu modelo entrenado (<code>.onnx</code>) y hablar con él dentro de la app. Lo siguiente es añadir ese motor neuronal; hasta entonces tu voz entrenada no se puede usar aquí.</div>`}
+  <h2>Mis modelos</h2>
+  ${msgMod?`<div class="msg ${msgMod.t}">${esc(msgMod.m)}</div>`:''}
+  ${(S.modelos||[]).length?(S.modelos).map(m=>`<div class="card fila sep"><span>${esc(m)}</span><button class="b r" onclick="borrarModelo('${esc(m)}')">Borrar</button></div>`).join(''):'<p class="peq mut">Todavía no hay ninguno.</p>'}
+  <button class="b p" style="width:100%" onclick="msgMod=null;J('importarModelo')">Importar modelo (.onnx + .onnx.json)</button>
+  <p class="peq mut">En el selector de archivos marca los dos a la vez. Luego, en «Voces», crea o edita una voz y elígelo en «Motor de voz».</p>
+  <h2>Comprobar la pronunciación</h2>
+  <p class="peq mut">Estos son los fonemas que la app saca de un texto. Son los mismos con los que se entrena (metadata_fonemas.csv) y con los que habla tu modelo.</p>
+  <input type="text" value="${esc(fonTexto)}" oninput="fonTexto=this.value">
+  <div class="fila" style="margin:8px 0"><button class="b" onclick="fonSalida=J('fonemas',fonTexto);pintar()">Ver fonemas</button></div>
+  ${fonSalida?`<div class="msg"><code>${esc(fonSalida)}</code></div>`:''}`}
 // El cuaderno vive en el repositorio de GitHub del proyecto (carpeta colab/). Si cambias de repositorio o de ruta, edita esta línea.
 const CUADERNO='https://colab.research.google.com/github/c4rp3di/fusion-optimo-voces/blob/main/proyecto-android/colab/entrenar_voz_piper.ipynb';
+function borrarModelo(id){if(confirm('¿Borrar el modelo «'+id+'»?')){J('borrarModelo',id);refrescar()}}
 function abrir(u){J('abrirUrl',u,!!(abrirEnOptimo&&S.optimo))}
 
 // ---------------------------------------------------------------- pestaña AJUSTES
