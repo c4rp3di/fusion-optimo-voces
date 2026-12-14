@@ -120,3 +120,949 @@ Cuéntame cómo te fue en la entrevista; estoy impaciente por saberlo.
 Ni el más experto habría podido resolver ese acertijo tan enrevesado.
 Cuando por fin llegamos a la cima, el paisaje nos dejó sin palabras.
 Esta es la última frase de la lista, gracias por tu paciencia.
+# ---- Bloque 2: vida cotidiana ----
+Esta mañana me he levantado temprano para preparar el desayuno.
+Hay que sacar la basura antes de que pase el camión.
+¿Has visto dónde dejé las llaves? Las estoy buscando desde hace un rato.
+Voy a poner la lavadora y luego tenderé la ropa en la terraza.
+En la nevera solo quedan dos huevos, un limón y un poco de queso.
+Cuando termine de cocinar, nos sentaremos a comer todos juntos.
+El café está demasiado caliente, espera un momento antes de bebértelo.
+Me duele la cabeza desde ayer y no he conseguido dormir bien.
+Apaga la luz al salir, por favor, que luego se nos olvida.
+La factura de la luz ha subido otra vez este mes.
+Tengo que pasar por la farmacia a recoger unas medicinas.
+¿Quieres que te haga un bocadillo de jamón o prefieres una ensalada?
+El autobús llegó con diez minutos de retraso y perdí la conexión.
+Mi hermana vive en una ciudad pequeña junto al mar.
+Abre la ventana, que se ha quedado la casa con olor a humo.
+Compré un paraguas nuevo porque el otro se rompió con el viento.
+Cada domingo comemos en casa de mis abuelos, y siempre hay paella.
+Se me ha acabado el champú y tampoco queda jabón en el baño.
+Dejé el móvil cargando en la cocina y ahora no lo encuentro.
+Hoy hace un día perfecto para dar un paseo largo por la orilla del río.
+No te olvides de cerrar con llave cuando te vayas.
+El gato se ha subido al sofá y se ha quedado dormido enseguida.
+Necesito comprar pilas, bombillas y un cable más largo para el ordenador.
+Mi vecina me prestó una escalera para colgar las cortinas.
+Después de la cena fregamos los platos entre los dos.
+Siempre bebo un vaso de agua nada más levantarme.
+Tienes una mancha en la camisa, justo debajo del cuello.
+La cafetera hace un ruido muy raro cuando se calienta.
+Qué ganas tengo de que lleguen las vacaciones de verano.
+Pon la mesa mientras yo termino de preparar la sopa.
+He quedado con unos amigos para tomar algo en la plaza.
+Se ha ido la luz en todo el edificio y no sabemos por qué.
+Voy a regar las plantas antes de que apriete el calor.
+¿Te importa bajar un poco el volumen de la televisión?
+El timbre sonó dos veces, pero cuando abrí la puerta ya no había nadie.
+Cada vez que huelo pan recién hecho me acuerdo de mi infancia.
+Llevo toda la semana intentando arreglar el grifo de la cocina.
+Mi padre siempre dice que madrugar es la mejor manera de aprovechar el día.
+Me he comprado unas zapatillas cómodas para caminar todos los días.
+Hay una fuga en el techo y el agua cae justo sobre la mesa.
+Prefiero el té sin azúcar y con una rodaja de limón.
+Mañana tengo cita con el dentista a las cuatro y media.
+Las toallas están todavía mojadas, así que usa las del armario.
+Se me ha caído el vaso y se ha hecho mil pedazos.
+En esta casa siempre se oyen los pasos del piso de arriba.
+Cuando llego a casa lo primero que hago es quitarme los zapatos.
+¿Sabes si hoy abren los comercios o es día festivo?
+El supermercado cierra a las nueve, así que tenemos que darnos prisa.
+Estoy esperando un paquete que debería haber llegado el martes.
+He puesto la alarma a las siete menos cuarto.
+Echa un poco más de sal, que la sopa está sosa.
+Se acabó el pan, tendré que bajar a comprar una barra.
+# ---- Bloque 3: preguntas y conversación ----
+¿Cómo te llamas y de dónde eres?
+¿Por qué no me lo dijiste antes de salir de casa?
+¿Cuánto cuesta este abrigo? Me parece un poco caro.
+¿Dónde está la parada del autobús más cercana?
+¿Qué te apetece cenar esta noche?
+¿Cuándo piensas volver a visitarnos?
+¿Quién ha dejado la puerta abierta?
+¿Me puedes ayudar a mover esta mesa hasta el salón?
+¿Has terminado ya el informe que te pedí?
+¿Cuántos años tiene tu hijo pequeño?
+¿Qué opinas de la nueva película de la que todos hablan?
+¿Podrías repetirlo más despacio? No he entendido bien.
+¿Crees que lloverá esta tarde o saldrá el sol?
+¿Te acuerdas de aquel viaje que hicimos a la montaña?
+¿A qué hora empieza la reunión de mañana?
+¿Dónde has aprendido a cocinar tan bien?
+¿Por qué hay tanta gente en la calle?
+¿Tienes algún plan para el fin de semana?
+¿Cuál de los dos caminos es el más corto?
+¿Desde cuándo vives en este barrio?
+¡No me lo puedo creer! ¿De verdad has aprobado el examen?
+¡Cuidado con el escalón, que está muy resbaladizo!
+¡Qué bien huele! ¿Qué estás cocinando?
+¡Por fin ha llegado el día que tanto esperábamos!
+¡Date prisa, que perdemos el tren!
+¡Muchas gracias por todo, de verdad, no sé cómo agradecértelo!
+¡Feliz cumpleaños! Que cumplas muchos más y siempre con salud.
+¡Ojalá pudiéramos quedarnos aquí unos días más!
+¡Qué frío hace esta noche! Creo que va a nevar.
+¡Lo hemos conseguido! Después de tanto esfuerzo, ha valido la pena.
+Perdona, no quería molestarte, solo quería preguntarte una cosa.
+Claro que sí, cuenta conmigo para lo que necesites.
+Lo siento mucho, fue un malentendido y no se volverá a repetir.
+No te preocupes, todo saldrá bien al final.
+Tienes toda la razón, no lo había mirado de esa manera.
+Bueno, pues nos vemos el lunes en la oficina.
+Gracias por avisarme, no tenía ni idea de lo que había pasado.
+De nada, para eso estamos los amigos.
+Puede que tengas razón, pero yo sigo pensando lo mismo.
+Eso depende de lo que cueste y del tiempo que lleve.
+Hablando de otra cosa, ¿has hablado ya con Marta?
+Anda, no seas así y ven con nosotros un rato.
+Vale, de acuerdo, lo hacemos como tú dices.
+No, gracias, ya he comido y estoy lleno.
+Sí, claro, ahora mismo te lo envío por correo.
+Por supuesto, será un placer ayudarte con la mudanza.
+Mira, no sé qué decirte, la verdad.
+Oye, ¿te apetece que demos una vuelta por el centro?
+Hasta luego, que tengas un día estupendo.
+Buenas noches, descansa y mañana lo hablamos con calma.
+Disculpe, ¿sabe usted si queda lejos la estación de tren?
+# ---- Bloque 4: números, fechas, horas y dinero ----
+El día veinticinco de diciembre celebramos la Navidad en familia.
+Nací el 3 de mayo de 1985 en un pueblo de Castilla.
+Son las 7:45 de la mañana y ya hay mucho tráfico.
+La reunión será el 18 de octubre a las 16:30 en la sala grande.
+El billete cuesta 23 euros con cincuenta céntimos.
+Mi número de teléfono termina en 47 y empieza por 6.
+En la clase hay 28 alumnos y solo 12 han entregado el trabajo.
+El libro tiene 342 páginas y lo terminé en tres días.
+Tardamos 2 horas y 15 minutos en llegar al aeropuerto.
+Esta caja pesa 4,5 kilos y esa otra casi 10.
+La temperatura máxima de hoy será de 31 grados.
+Pagué 1.200 euros por el viaje, incluyendo hotel y desayunos.
+La carrera empezó a las 9 y el ganador llegó en 41 minutos.
+En 2030 espero haberme mudado a una casa con jardín.
+El 15% de los participantes no respondió a la encuesta.
+Necesito 500 gramos de harina, 3 huevos y 250 mililitros de leche.
+La distancia entre las dos ciudades es de 380 kilómetros.
+Mi vecino del 5.º B tiene 72 años y camina todos los días.
+Compré 6 botellas de agua, 4 latas de atún y 2 paquetes de arroz.
+El siglo XXI ha traído cambios muy rápidos en la tecnología.
+Quedan 17 días para las vacaciones y ya tengo la maleta lista.
+El presupuesto total asciende a 8.750 euros, más impuestos.
+Llámame al 912 345 678 si tienes alguna duda.
+El estadio tiene capacidad para más de 60.000 espectadores.
+Cumplí 40 años el mes pasado y lo celebré con mis amigos.
+El lunes 7, el martes 8 y el miércoles 9 estaré fuera.
+La película dura 1 hora y 48 minutos, sin contar los anuncios.
+Han pasado ya 365 días desde que empezamos este proyecto.
+La tarifa es de 0,15 euros por minuto y 5 euros de alta.
+Éramos 11 personas en total, pero solo había 9 sillas.
+El primero, el segundo y el tercer clasificado recibirán un premio.
+La puerta del garaje se abre con el código 1 9 7 4.
+Mi equipo ganó 3 a 1 y quedó en la quinta posición.
+El año pasado recorrí 2.400 kilómetros en bicicleta.
+Dividí la tarta en 8 trozos iguales, y se acabaron en diez minutos.
+Faltan 20 minutos para las 6 de la tarde.
+El pedido número 10.254 saldrá mañana por la mañana.
+Este edificio se construyó en 1923 y se reformó en 1998.
+Cada entrada vale 12 euros, pero los menores de 14 años no pagan.
+En el mes de febrero hay 28 días, o 29 si el año es bisiesto.
+El tren de las 8:05 llega a las 11:40, con una parada en medio.
+La mitad de 90 es 45, y un cuarto de 100 es 25.
+Mil novecientos ochenta y nueve fue un año muy importante en Europa.
+Dos mil millones de personas usan internet cada día.
+He ahorrado trescientos euros este trimestre.
+El kilo de naranjas está a 1,80 y el de manzanas a 2,40.
+Mi calle tiene 130 metros de largo y 14 portales.
+La pila dura unas 14 horas con el brillo al mínimo.
+El 1 de enero de cada año empiezo con nuevos propósitos.
+# ---- Bloque 5: naturaleza, viajes y lugares ----
+El río baja crecido después de las lluvias de la semana pasada.
+Desde el mirador se ve todo el valle cubierto de niebla.
+Las cigüeñas han vuelto a hacer su nido en lo alto de la torre.
+En otoño los árboles se llenan de hojas amarillas y rojizas.
+El mar estaba tan tranquilo que parecía un espejo.
+Subimos al monte antes del amanecer para ver salir el sol.
+Los pájaros cantaban entre las ramas del almendro en flor.
+El viento del norte trajo un frío que se nos metió en los huesos.
+Pasamos la tarde recogiendo setas en el bosque cercano.
+Una lagartija se asomó entre las piedras y desapareció enseguida.
+El camino atraviesa un pinar muy espeso y huele a resina.
+En la playa había muy poca gente y el agua estaba helada.
+La luna llena iluminaba el campo como si fuera de día.
+Visitamos una ciudad antigua con calles estrechas y empinadas.
+El tren recorre la costa con unas vistas impresionantes.
+Anoche cayó una tormenta enorme con truenos y relámpagos.
+En el jardín del hotel había una fuente rodeada de naranjos.
+La nieve cubría los tejados y el silencio lo envolvía todo.
+Mi perro adora correr por la arena y perseguir las olas.
+En primavera el campo se llena de amapolas y margaritas.
+Nos perdimos en el casco viejo, pero acabamos encontrando una plaza preciosa.
+Cruzamos un puente de piedra sobre un arroyo de agua cristalina.
+El faro se ve desde muy lejos, aunque haya niebla.
+Las abejas zumbaban alrededor de las flores de lavanda.
+Compramos queso, miel y pan en un mercadillo de pueblo.
+El autobús sube por una carretera llena de curvas y precipicios.
+Al fondo del valle se distingue un pequeño pueblo de casas blancas.
+Dormimos en una cabaña de madera junto a un lago tranquilo.
+Esta isla tiene playas de arena blanca y aguas turquesas.
+El desierto, de noche, se llena de estrellas como nunca había visto.
+Los delfines saltaban junto al barco durante toda la travesía.
+En la cima hacía tanto viento que apenas podíamos mantenernos en pie.
+El sendero bordea un acantilado y exige ir con mucho cuidado.
+Un zorro cruzó la carretera justo delante de nuestro coche.
+Hemos reservado una habitación con vistas al puerto.
+La catedral es enorme, y sus vidrieras llenan el interior de colores.
+Atravesamos la frontera de madrugada, medio dormidos.
+Allí el aire es tan limpio que se puede respirar sin esfuerzo.
+Las montañas del fondo todavía conservaban algo de nieve.
+En aquel pueblo el tiempo parece haberse detenido.
+La lluvia golpeaba los cristales mientras leíamos junto a la chimenea.
+El tren nocturno atravesó la llanura durante horas y horas.
+La niebla se levantó despacio y dejó ver el castillo.
+Las olas rompían con fuerza contra las rocas del malecón.
+Un grupo de ciclistas subía el puerto a un ritmo constante.
+Recorrimos la costa en barco y nos bañamos en una cala escondida.
+A esa hora el mercado está lleno de color y de ruido.
+El sol se escondía lentamente detrás de las colinas.
+Aquí la gente es muy amable y siempre te ofrece algo de beber.
+La ruta termina en un valle verde rodeado de cumbres nevadas.
+# ---- Bloque 6: trabajo, estudios y tecnología ----
+Tengo que enviar el informe antes de que acabe la jornada.
+La reunión se ha aplazado hasta el jueves por la mañana.
+¿Podrías revisar este documento y decirme si falta algo?
+Mi jefe es muy exigente, pero también muy justo con todos.
+Estoy aprendiendo a programar y cada día entiendo un poco más.
+El ordenador se ha quedado colgado y he perdido todo el trabajo.
+Hay que actualizar la aplicación para que funcione correctamente.
+Recuerda guardar los cambios antes de cerrar el programa.
+La conexión a internet va muy lenta desde esta mañana.
+Me han ofrecido un puesto nuevo en otra ciudad, y no sé qué hacer.
+Los alumnos entregaron los trabajos con una semana de antelación.
+En la universidad estudié historia, aunque ahora trabajo en otra cosa.
+El profesor explicó la lección con ejemplos muy claros.
+Necesito cambiar la contraseña, porque creo que alguien la conoce.
+El equipo ha trabajado muchísimo para terminar el proyecto a tiempo.
+Voy a imprimir las copias y las repartiré antes de empezar.
+La nueva versión incluye mejoras de velocidad y varios arreglos.
+Esta herramienta nos ahorra horas de trabajo cada semana.
+Tengo una videollamada a las once, así que no me llames antes.
+El cliente quiere cambiar el diseño por tercera vez.
+Mañana presentamos los resultados delante de toda la dirección.
+No consigo conectar el teclado con la tableta por bluetooth.
+Primero se instala el programa y después se reinicia el equipo.
+Me quedé estudiando hasta tarde para el examen de matemáticas.
+La beca cubre la matrícula y una parte de los gastos del alojamiento.
+El archivo es demasiado grande para enviarlo por correo electrónico.
+Hay que hacer una copia de seguridad antes de borrar nada.
+La impresora se ha quedado sin tinta justo cuando más la necesitaba.
+Cada semana tenemos una reunión corta para repasar las tareas pendientes.
+El jefe de proyecto pidió un calendario con fechas realistas.
+El sistema está caído y los técnicos intentan repararlo cuanto antes.
+Me gusta trabajar en silencio, con buena luz y una taza de café.
+He abierto demasiadas pestañas y el navegador va muy despacio.
+Si tienes dudas sobre el contrato, pregunta antes de firmar.
+La aplicación pide permiso para usar el micrófono y la cámara.
+Los resultados de la encuesta se publicarán la semana próxima.
+Aprobé el examen a la segunda, pero me sentí muy orgulloso.
+La entrevista de trabajo salió mejor de lo que esperaba.
+Programar es como resolver un problema grande dividiéndolo en piezas pequeñas.
+Los datos se guardan en un servidor seguro y se cifran por completo.
+Esta tarde tengo clase de inglés, aunque preferiría quedarme en casa.
+El becario se encargará de ordenar los documentos del archivo.
+Hay una errata en la segunda página, justo en el título.
+La empresa abrirá una nueva oficina en el centro de la ciudad.
+Quiero mejorar mi dicción y leer en voz alta cada día.
+El móvil se queda sin batería a media tarde, aunque lo cargue por la noche.
+Los estudiantes formaron grupos para preparar la exposición oral.
+Agradezco mucho tu paciencia y tu ayuda con este asunto.
+Necesito que me envíes los datos antes del viernes, si puede ser.
+Esta función todavía está en desarrollo y puede fallar de vez en cuando.
+Anota la fecha y la hora para que no se nos olvide.
+# ---- Bloque 7: comida y cocina ----
+Para hacer una buena tortilla de patatas hace falta paciencia.
+Pica la cebolla muy fina y rehógala a fuego lento.
+El gazpacho se toma muy frío, con un chorrito de aceite de oliva.
+Pon el horno a ciento ochenta grados y déjalo precalentar.
+Añade el arroz, remueve un poco y vierte el caldo caliente.
+Las lentejas con chorizo siempre me recuerdan al invierno.
+Tuesta el pan, úntalo con tomate y échale un poco de sal.
+Esta salsa lleva ajo, perejil, pimienta y un poco de vinagre.
+Los churros con chocolate caliente son mi desayuno favorito de los domingos.
+Cortó la carne en filetes finos y los dejó marinando durante la noche.
+Huele a pimientos asados y a pan de horno desde la calle.
+Mi abuela hace unas croquetas que no tienen comparación.
+Prefiero el pescado a la plancha con una rodajita de limón.
+Bate los huevos con el azúcar hasta que la mezcla quede espumosa.
+Estas uvas están tan dulces que no puedo parar de comerlas.
+Sirve la sopa bien caliente con unos picatostes por encima.
+Hemos pedido jamón, queso manchego y unas aceitunas para picar.
+El café con leche me gusta con poca espuma y sin azúcar.
+La tarta de queso se enfría en la nevera durante seis horas.
+Compra tomates maduros, pimientos verdes, pepinos y unas cebollas.
+Ese restaurante prepara un pulpo a la gallega buenísimo.
+¿Quieres probar un trozo? Está recién salido del horno.
+Cuece la pasta en abundante agua con sal durante nueve minutos.
+El cocinero espolvoreó un poco de queso rallado sobre el plato.
+Me encanta el olor del azafrán cuando se mezcla con el arroz.
+En mi casa siempre sobra comida cuando vienen los primos.
+La fruta del mercado sabe mucho mejor que la del supermercado.
+Exprime dos naranjas y mezcla el zumo con un poco de hielo.
+Hierve las patatas con piel y luego pélalas todavía calientes.
+Una buena paella necesita buen fuego, buen caldo y mucho cariño.
+El helado de vainilla se me derritió antes de llegar a casa.
+Dejamos la masa reposar una hora, tapada con un paño de cocina.
+El cocido madrileño se sirve en tres vuelcos: sopa, garbanzos y carne.
+Sazona con pimienta, un poco de comino y una pizca de pimentón.
+Qué hambre tengo, no he probado bocado desde ayer por la noche.
+Los calamares fritos estaban crujientes por fuera y tiernos por dentro.
+Rellenamos los pimientos con carne picada, arroz y verduras.
+Este queso curado tiene un sabor intenso que me encanta.
+Un té con miel y limón es perfecto para el dolor de garganta.
+El camarero nos trajo la cuenta junto con dos chupitos de orujo.
+No pongas tanta agua, que el guiso se queda aguado.
+La mermelada de fresa casera es la mejor para untar en las tostadas.
+Las judías verdes con patata y huevo duro son una cena ligera.
+Cuando llueve me apetece una sopa de ajo bien caliente.
+Voy a hornear unas galletas de mantequilla para merendar.
+El chocolate negro con almendras es mi capricho de los viernes.
+En la cocina huele a canela, a clavo y a naranja.
+Corta el pan en rebanadas gruesas y tuéstalas en la sartén.
+Le gusta el café fuerte, tan cargado que casi se puede masticar.
+Probé la ensalada y le faltaba un poco de vinagre.
+# ---- Bloque 8: emociones y opiniones ----
+Estoy tan contento que no consigo dejar de sonreír.
+Me da mucha pena que tengas que marcharte tan pronto.
+A veces el silencio dice más que mil palabras.
+No soporto esperar sin saber qué está pasando.
+Me siento agradecido por todo lo que he aprendido este año.
+Cuando se enfada, se le sube el color a la cara.
+Tengo miedo de equivocarme, pero más miedo me da no intentarlo.
+La noticia me dejó sin aliento durante unos segundos.
+Me encanta pasear sin prisa y sin rumbo fijo por la ciudad.
+Estaba tan nervioso que me temblaban las manos.
+Creo que la paciencia es una de las virtudes más difíciles.
+Nunca te rindas, aunque el camino parezca largo y cuesta arriba.
+Sentí una felicidad tranquila al ver cómo todos reían juntos.
+Echo de menos aquellas tardes de verano en casa de mis abuelos.
+Me pone de mal humor que me interrumpan cuando estoy concentrado.
+Hace falta mucho valor para pedir perdón cuando uno se equivoca.
+Qué alivio saber que por fin todo ha terminado bien.
+Aún recuerdo con cariño la primera vez que vi el mar.
+Me aburro muchísimo cuando no tengo nada que hacer.
+Te agradezco de corazón que hayas venido hasta aquí.
+Hay días en los que todo sale mal, y otros en los que todo sale bien.
+La envidia no lleva a ninguna parte, y lo sabes perfectamente.
+Estoy convencido de que algún día volveremos a vernos.
+Me emocioné al escuchar aquella canción que tanto me gustaba de niño.
+Lo que más valoro de una persona es que sea sincera.
+A menudo pienso en lo rápido que pasa el tiempo.
+Todos merecemos una segunda oportunidad, y a veces una tercera.
+Esa película me hizo reír y llorar en la misma escena.
+No me gusta discutir, pero tampoco me callo cuando algo me parece injusto.
+Siento una enorme curiosidad por saber cómo termina la historia.
+Cuando estoy triste, me ayuda salir a caminar y respirar hondo.
+Está claro que no podemos controlarlo todo, y quizá sea mejor así.
+Qué maravilla poder sentarse al sol sin tener que ir a ninguna parte.
+La amistad verdadera se demuestra en los momentos difíciles.
+Sentí un escalofrío al oír pasos en el pasillo vacío.
+Me avergüenza reconocerlo, pero no he leído ni una página de ese libro.
+Nunca había visto a nadie tan decidido como ella.
+Se me ha hecho un nudo en la garganta al despedirme de todos.
+Es increíble lo que se puede lograr con un poco de constancia.
+Respira despacio, cuenta hasta diez y verás cómo te calmas.
+Prefiero la sinceridad, aunque duela, a una mentira piadosa.
+Mi mayor deseo es que mi familia esté siempre sana y unida.
+La alegría de los niños es contagiosa, y me levanta el ánimo.
+No hay que tener prisa; las cosas importantes necesitan su tiempo.
+¡Qué vergüenza! Se me cayó la bandeja delante de todo el mundo.
+Hoy me siento muy tranquilo, como si no me preocupara nada.
+Dicen que reír alarga la vida, y yo estoy totalmente de acuerdo.
+Me preocupa que no hayas dormido lo suficiente estos días.
+Admiro a quienes tienen la capacidad de escuchar sin juzgar.
+¡Qué orgullosa estoy de todo lo que has conseguido!
+Quizá no lo sepas, pero me alegraste el día con tu llamada.
+Tengo la sensación de que hoy va a ser un gran día.
+Me da igual lo que digan los demás; sé lo que quiero.
+# ---- Bloque 9: narrativa y descripciones ----
+Había una vez un pastor que cuidaba su rebaño en lo alto de una colina.
+La anciana abrió la puerta despacio y miró hacia el fondo del pasillo.
+Nadie sabía de dónde había salido aquel extraño visitante.
+Al amanecer, el pueblo entero se despertó con el sonido de las campanas.
+El joven recogió su mochila, se despidió de su madre y echó a andar.
+Entre los libros polvorientos encontró una carta que nadie había abierto.
+La tormenta duró toda la noche y al día siguiente el camino estaba cortado.
+El capitán miró el horizonte y supo que se acercaba una tempestad.
+Cada tarde, la niña se sentaba junto a la ventana a esperar el correo.
+El mercader llegó a la ciudad con tres mulas cargadas de especias.
+Entonces se hizo un silencio tan profundo que se oía el latido del corazón.
+Aquel invierno fue el más largo y más frío que se recordaba.
+Cuentan que en esa casa vivió un relojero que nunca salía de día.
+Los soldados cruzaron el puente al amanecer, sin hacer ruido.
+La princesa guardaba una llave pequeña dentro de un cofre de plata.
+Entró en la habitación y vio que todo seguía exactamente igual que antes.
+El viejo marinero contaba historias de islas que nadie había encontrado.
+Salió de casa sin abrigo, pensando que solo sería un momento.
+Mientras caminaba, un perro flaco empezó a seguirle a distancia.
+Todos callaron cuando el maestro levantó la mano y pidió atención.
+Una luz tenue se colaba por las rendijas de la persiana.
+La plaza estaba vacía, y solo una fuente murmuraba en el centro.
+El detective examinó la ventana con una lupa y sonrió con satisfacción.
+Los viajeros llegaron a la posada cuando ya se apagaban las últimas luces.
+Me acuerdo perfectamente del olor a madera mojada de aquella cabaña.
+Un día cualquiera, sin avisar, el río se desbordó y cubrió los campos.
+Su voz era grave y pausada, como la de quien nunca tiene prisa.
+El cartero subió las escaleras de dos en dos y dejó el sobre en la puerta.
+Al fondo del pasillo había una puerta entreabierta y una luz encendida.
+El zapatero trabajaba sin descanso bajo la luz de una vela.
+La casa estaba llena de recuerdos: fotos, cartas, juguetes y relojes parados.
+La pequeña barca se alejó de la orilla, mecida por las olas.
+Aquella noche nadie pudo dormir por culpa del viento.
+El rey ordenó que se abrieran las puertas del palacio a todos los viajeros.
+Se agachó para recoger una piedra y vio algo brillante bajo la hierba.
+La biblioteca guardaba libros de todas las épocas y de todos los rincones del mundo.
+El tren se detuvo en una estación diminuta, sin nombre y sin pasajeros.
+En el centro del salón había una mesa enorme cubierta con un mantel blanco.
+Nada hacía pensar que aquel sería el último verano que pasarían allí.
+El muchacho aprendió el oficio observando a su maestro en silencio.
+Un trueno retumbó en el cielo y las ventanas temblaron de golpe.
+Los habitantes del valle cuidaban sus tierras con esmero y orgullo.
+Cerró el libro, apagó la lámpara y se quedó mirando el techo.
+La mujer sonrió, guardó el pañuelo y siguió su camino sin volver la vista atrás.
+Una vez al año, el pueblo se reúne en la plaza para recordar su historia.
+El caballo avanzaba despacio por el sendero cubierto de hojas secas.
+El anciano miraba el reloj de pared como quien espera un milagro.
+Con un suspiro, abrió el cuaderno y empezó a escribir su primera línea.
+El eco de sus pasos se perdió en el largo corredor de piedra.
+De pronto, un destello rojizo iluminó todo el horizonte.
+La campana de la iglesia sonó doce veces y luego todo quedó en calma.
+# ---- Bloque 10: salud, deporte y cuerpo ----
+Debería salir a correr un poco, porque llevo semanas sin hacer ejercicio.
+Estiro los músculos todas las mañanas antes de empezar el día.
+Me he torcido el tobillo al bajar las escaleras.
+El médico me recomendó beber más agua y dormir al menos ocho horas.
+Tengo la garganta irritada y la voz un poco ronca.
+Nadar es un deporte muy completo y no castiga las articulaciones.
+¿Cuántos kilómetros has recorrido hoy con la bicicleta?
+Para mantener la espalda sana conviene sentarse bien y moverse a menudo.
+La entrenadora nos hizo correr diez vueltas al campo sin parar.
+Respira por la nariz, suelta el aire despacio y relaja los hombros.
+Después del partido estábamos agotados, pero muy contentos.
+Hoy toca sesión de yoga y media hora de meditación.
+Me han puesto una inyección y me duele un poco el brazo.
+El partido terminó con empate y el público aplaudió de pie.
+Subir escaleras a diario es un ejercicio sencillo y muy eficaz.
+Hay que calentar bien antes de empezar cualquier entrenamiento.
+Las analíticas salieron perfectas y el doctor me felicitó.
+Me siento más fuerte desde que camino una hora cada día.
+Guarda reposo unos días y no hagas esfuerzos con la pierna.
+Llevo un mes sin tomar refrescos y me encuentro muchísimo mejor.
+La clase de baile fue divertida, aunque terminé con los pies hechos polvo.
+Si tienes fiebre, lo mejor es quedarse en casa y descansar.
+La fisioterapeuta me enseñó unos ejercicios para aliviar la tensión del cuello.
+Debes tomar una pastilla con el desayuno y otra antes de dormir.
+Cuando corro por la mañana, la cabeza se me despeja por completo.
+Se dislocó el hombro al caerse de la bicicleta.
+Un paseo después de comer ayuda a hacer mejor la digestión.
+Mi equipo entrena martes y jueves, y los sábados jugamos el partido.
+He pedido hora para revisarme la vista la semana que viene.
+Los pulmones agradecen el aire limpio de la montaña.
+No hay nada mejor que una buena noche de sueño reparador.
+Cuida tu postura, que las horas frente a la pantalla pasan factura.
+Ese deportista ha ganado tres medallas de oro en las últimas olimpiadas.
+Por la tarde iremos a la piscina cubierta, si hay sitio.
+Se le acelera el corazón cada vez que sube una cuesta.
+Los médicos del hospital trabajaron toda la noche sin descanso.
+Hoy he conseguido hacer veinte flexiones seguidas, ¡qué orgullo!
+Me estoy acostumbrando a estirar las piernas cada hora.
+Es importante comer despacio y masticar bien los alimentos.
+Voy a pedir cita con el especialista para salir de dudas.
+La lluvia no impide que salga a caminar con mi paraguas.
+# ---- Bloque 11: cultura, música y ocio ----
+Anoche fuimos al teatro a ver una obra que nos encantó.
+Esta canción me trae recuerdos de cuando era joven.
+El libro que estoy leyendo trata de un viaje en barco por el Pacífico.
+Toca la guitarra con una delicadeza que emociona.
+La exposición del museo reúne más de cien cuadros de pintores españoles.
+Me gusta ver películas antiguas en blanco y negro.
+El concierto empezó puntual y duró casi tres horas.
+Mi escritor favorito publicó una novela nueva el mes pasado.
+Los domingos por la mañana escucho música clásica mientras preparo el café.
+En el festival tocaron grupos de todos los estilos imaginables.
+Aprendí a tocar el piano con una profesora muy paciente.
+Quiero apuntarme a un taller de cerámica y a otro de fotografía.
+La serie que vimos anoche tiene un final inesperado.
+Me gusta ir a la biblioteca y perderme entre los estantes.
+Una buena película se reconoce porque te hace pensar al salir del cine.
+El director ganó un premio por su último trabajo.
+Hay quien dice que el arte no sirve para nada, y se equivoca.
+Canta tan bien que todo el mundo se queda callado al oírla.
+Esta tarde jugaremos al ajedrez mientras llueve en la calle.
+Los niños dibujaron un paisaje con rotuladores de muchos colores.
+Visitamos la casa donde vivió el poeta durante su juventud.
+Me regalaron un disco de vinilo, y ahora busco un tocadiscos.
+La radio sonaba bajito en la cocina mientras fregaba los platos.
+Después de la función, los actores salieron a saludar al público.
+Pasé la tarde pintando con acuarelas un paisaje de montaña.
+El museo abre los martes con entrada gratuita para estudiantes.
+Hay un nuevo juego de mesa que nos tiene enganchados toda la semana.
+El escritor leyó un fragmento de su obra con voz serena.
+Esa banda de música desfila cada año por las calles del pueblo.
+Dicen que la lectura es una forma de viajar sin moverse del sillón.
+Compré una entrada para el concierto del sábado en primera fila.
+El libro está dividido en tres partes y cada una cambia de narrador.
+Cuando oigo flamenco se me pone la piel de gallina.
+Aprendimos una danza tradicional con trajes de colores vivos.
+Me divierte hacer crucigramas los domingos por la tarde.
+A veces escribo versos en una libreta, aunque nunca se los enseño a nadie.
+Ayer terminé de leer una novela de más de seiscientas páginas.
+El pintor mezcló los azules y los verdes hasta conseguir el tono del mar.
+Este grupo tiene una voz muy particular y unas letras muy cuidadas.
+Las fiestas del pueblo duran cuatro días y hay música en todas las plazas.
+El árbitro pitó el final y la afición estalló de alegría.
+# ---- Bloque 12: sonidos difíciles y trabalenguas ----
+El perro de San Roque no tiene rabo porque Ramón Ramírez se lo ha robado.
+Pablito clavó un clavito en la calva de un calvito.
+Erre con erre cigarro, erre con erre barril, rápido ruedan los carros del ferrocarril.
+El pingüino y la cigüeña comparten un lago tranquilo en pleno invierno.
+Cuando cuentes cuentos, cuenta cuántos cuentos cuentas.
+El hipopótamo Hipólito está con un hipo exagerado.
+Parra tenía una perra y Guerra tenía una parra.
+Ese chico chino charla con chicas chilenas en la choza.
+La jirafa Julia juega a las jarras con un joven jinete.
+El zorro cazaba zarzamoras mientras zumbaba una zapatilla.
+Cinco cisnes cenaron cerca de la ciénaga a las seis.
+La lluvia llegó llena de llantos y de lagunas en la llanura.
+Ayer llevé a la yegua a la orilla del arroyo con mi hermano.
+El extranjero explicó que el examen exigía un esfuerzo extraordinario.
+México y Texas se escriben con equis, aunque se pronuncien con jota.
+El arqueólogo observó con atención el esqueleto extraordinario.
+Un abogado astuto presentó el argumento con gran claridad.
+El psicólogo estudió el síndrome durante un curso de neuropsicología.
+Mi hermano pequeño juega al béisbol con un bate de madera.
+Los reyes magos reparten regalos en la madrugada del seis de enero.
+La arquitecta diseñó una estructura estrecha, elegante y resistente.
+El ferrocarril cruzó el barranco rugiendo sobre el puente de hierro.
+La carretera corre recta hasta el risco que rodea el reino.
+El aire acondicionado enfría el aula aunque haya mucha gente.
+La maleta está en el baúl, y el baúl en el desván.
+Veinte vecinos viven en el viejo edificio de la avenida.
+Bebe el vino blanco con un buen bocado de bacalao.
+Esa ola enorme avisó a todos los bañistas de la playa.
+Mañana por la mañana madrugaré para ir a Madrid.
+La niña pequeña añade ñoquis y piña al plato de España.
+Mi compañero, de Cataluña, siempre sueña con la nieve del Pirineo.
+El diccionario define la palabra con precisión y con ejemplos.
+Ese ingeniero inventó un instrumento innovador e indispensable.
+En el hospital hay un hombre humilde que ayuda a todos los huéspedes.
+El reloj rojo retrasa un rato cada martes.
+Una guitarra, una guirnalda y un guisante guardados en la guantera.
+Los bomberos apagaron el incendio con enorme valentía.
+Cada cual a su casa, y cada oveja con su pareja.
+Quien mucho abarca poco aprieta, pero quien nada intenta nada consigue.
+A buen entendedor, pocas palabras bastan.
+Más vale pájaro en mano que ciento volando.
+No hay mal que por bien no venga, ni bien que cien años dure.
+Al que madruga, Dios le ayuda; pero no por mucho madrugar amanece más temprano.
+El que la sigue la consigue, y el que no, se queda en el camino.
+Dime con quién andas y te diré quién eres.
+Camarón que se duerme se lo lleva la corriente.
+En boca cerrada no entran moscas, aunque a veces convenga hablar.
+Perro ladrador, poco mordedor.
+# ---- Bloque 13: frases largas y ritmo ----
+Cuando por fin llegamos a la estación, después de caminar bajo la lluvia durante casi una hora, el tren ya se había ido, y no quedaba nadie en el andén.
+Aunque había prometido que no volvería a hacerlo, aquella tarde se levantó, abrió la puerta del estudio y volvió a coger el pincel como si nunca lo hubiera dejado.
+Me gustaría que cuando leas esto no pienses en lo que fue, sino en lo que todavía puede ser, porque siempre hay tiempo para empezar de nuevo.
+Al principio nadie le hizo caso, pero poco a poco, con paciencia, con constancia y con una sonrisa, consiguió que todo el pueblo se uniera al proyecto.
+El tiempo, que todo lo cura y todo lo cambia, había pasado por aquella casa sin llevarse ni los muebles ni los recuerdos.
+Para llegar hasta allí hay que tomar la carretera que sube a la sierra, pasar dos pueblos pequeños y girar a la derecha donde acaba el asfalto.
+Después de mucho pensarlo, decidió dejarlo todo, comprar un billete de ida y empezar una vida nueva en un lugar donde nadie lo conociera.
+Siempre que hablamos de este tema terminamos de acuerdo en que lo más importante es escuchar, entender y respetar a quien piensa distinto.
+No es lo mismo ver un paisaje desde la ventana de un coche que recorrerlo a pie, oliendo la tierra y escuchando el viento.
+Si me preguntaran cuál es el mejor momento del día, diría que el de justo antes de amanecer, cuando todo está en calma y nada ha empezado todavía.
+Lo que realmente importa no es lo que tengas, ni dónde vivas, ni lo que digan de ti, sino la gente que te acompaña cuando las cosas se complican.
+Llevaba tanto tiempo esperando aquella oportunidad que, cuando llegó, no supo cómo reaccionar y se quedó inmóvil, con la mirada perdida.
+Los primeros rayos de sol alumbraron las azoteas, las chimeneas y las antenas, y la ciudad entera empezó a desperezarse poco a poco.
+Mientras unos preparaban la comida y otros ponían la mesa, los más pequeños jugaban en el patio con una pelota vieja.
+Es posible que no estemos de acuerdo en todo, pero estoy seguro de que podemos encontrar una solución que nos convenga a los dos.
+Cada vez que pasaba por esa calle, se detenía unos segundos frente al escaparate, miraba el reloj antiguo y seguía su camino.
+Quien haya vivido en una ciudad grande sabe que el ruido acaba formando parte de la vida, como el aire que se respira sin pensarlo.
+Se sentó en el último banco, sacó un bocadillo envuelto en papel y se puso a mirar cómo la gente cruzaba la plaza sin prisa.
+La conversación fue larga y tranquila, y cuando quisimos darnos cuenta, ya era de noche y las luces de la calle estaban encendidas.
+Hay palabras que tardan años en decirse y que, cuando por fin salen, pesan menos de lo que uno había imaginado.
+Aprender un idioma exige tiempo, disciplina y, sobre todo, la voluntad de equivocarse muchas veces sin perder el ánimo.
+Por muy complicado que parezca el problema, siempre hay un primer paso sencillo que se puede dar hoy mismo.
+Tras recorrer varios kilómetros bajo un sol de justicia, encontramos una fuente de agua fresca y nos sentamos a descansar a su sombra.
+Lo bueno de los viajes largos es que te obligan a mirar por la ventanilla, a pensar y a escuchar tu propia cabeza.
+Mi abuelo solía decir que la mejor medicina es el aire fresco, el trabajo bien hecho y una buena sobremesa con la familia.
+Se hizo de noche y empezó a refrescar, así que encendimos la chimenea y nos sentamos a contar historias hasta que el fuego se apagó.
+Cuanto más lo pienso, más me convenzo de que lo mejor que podemos hacer es hablar con calma y sin prejuicios.
+Ni la lluvia, ni el frío, ni las prisas consiguieron borrarle la sonrisa a aquel hombre que repartía el periódico cada mañana.
+En cuanto abrió la puerta, un olor a pan recién horneado y a café se coló por el pasillo y le llenó la casa de buenos recuerdos.
+La clave está en no desanimarse, en seguir adelante aunque cueste, y en recordar que los grandes logros nacen de pequeños esfuerzos diarios.
+Una vez más, el pueblo se quedó sin luz, y los vecinos salieron a la calle con velas, linternas y ganas de charlar.
+Le habían contado tantas veces aquella historia que ya la sabía de memoria, pero aun así la escuchaba con la misma atención.
+Dado que ya es tarde y todos estamos cansados, propongo que dejemos el resto para mañana y nos vayamos a descansar.
+Sin darnos cuenta, entre risas y confidencias, pasaron las horas, y el sol empezó a asomarse por detrás de los tejados.
+Cuando era pequeño pensaba que las nubes eran de algodón y que, si subías lo bastante alto, podías tocarlas con la mano.
+Se necesita muy poco para ser feliz: un buen libro, una taza de té, una manta suave y un rato de tranquilidad.
+El éxito, dicen algunos, es el resultado de la preparación, del esfuerzo constante y de un poco de suerte en el momento adecuado.
+No importa cuántas veces te caigas, lo que cuenta es que te levantes, te sacudas el polvo y vuelvas a intentarlo con más ganas.
+Me contó que, de joven, había recorrido medio país en autostop, durmiendo donde le dejaban y comiendo lo que le ofrecían.
+Un buen libro nunca termina del todo: se queda contigo, en tu memoria, y vuelve a visitarte cuando menos te lo esperas.
+Las ciudades cambian, las calles se transforman y los comercios desaparecen, pero hay rincones que siempre guardan el mismo aire.
+Tal vez nunca llegue a ser famoso, ni rico, ni importante, pero me conformo con sentir que he hecho las cosas lo mejor que he sabido.
+# ---- Bloque 14: instrucciones, avisos y lenguaje formal ----
+Por favor, abróchense los cinturones y mantengan los asientos en posición vertical.
+Se ruega a los pasajeros que no crucen la línea amarilla del andén.
+Estimado cliente, le informamos de que su pedido ha sido enviado.
+Gire a la izquierda en doscientos metros y continúe recto hasta la rotonda.
+Antes de utilizar este producto, lea atentamente las instrucciones.
+Quedan prohibidas la entrada de animales y el uso de aparatos de sonido.
+Mezcle bien todos los ingredientes y deje reposar la masa durante treinta minutos.
+Para continuar, pulse el botón verde o diga «siguiente».
+La biblioteca permanecerá cerrada por obras hasta el próximo lunes.
+Le recordamos que su cita está prevista para mañana a las diez en punto.
+Gracias por su llamada. En este momento todas nuestras líneas están ocupadas.
+Atención: el servicio de metro sufre retrasos por una incidencia técnica.
+Rellene el formulario con letra clara y adjunte una copia de su documento.
+Este mensaje es confidencial y está dirigido únicamente a su destinatario.
+Se le comunica que su solicitud ha sido aceptada y será tramitada en breve.
+La próxima estación es Plaza de España, con transbordo a la línea tres.
+Le rogamos disculpe las molestias que esta obra pueda ocasionarle.
+Introduzca su tarjeta, teclee el código secreto y retire el recibo.
+Apague el motor, saque las llaves y asegúrese de cerrar bien el vehículo.
+Por motivos de seguridad, no deje objetos personales sin vigilancia.
+Aviso a los usuarios: la piscina estará cerrada del uno al diez de septiembre.
+Mantenga este medicamento fuera del alcance de los niños.
+Para restablecer la contraseña, haga clic en el enlace que le hemos enviado.
+Se ruega puntualidad: las puertas se cerrarán cuando comience la función.
+El plazo de matrícula finaliza el próximo viernes a las catorce horas.
+En caso de emergencia, mantenga la calma y siga las indicaciones del personal.
+Lávese las manos con agua y jabón durante al menos veinte segundos.
+Buenos días, les habla el capitán; en unos minutos comenzaremos el descenso.
+Cierre sesión antes de abandonar el equipo para proteger sus datos personales.
+Recuerde que el plazo para presentar la declaración termina a finales de junio.
+El tiempo en la zona norte será nuboso, con lluvias débiles por la tarde.
+Se esperan temperaturas máximas de veintiocho grados en el sur peninsular.
+El presidente ha convocado una rueda de prensa para esta tarde.
+La empresa informó de que los resultados del último trimestre superaron las previsiones.
+Según los últimos datos, el desempleo descendió ligeramente durante el mes pasado.
+El ayuntamiento anunció la reforma de la plaza principal para el próximo año.
+Los equipos de rescate localizaron a los excursionistas sanos y salvos.
+Una nueva exposición abrirá sus puertas este fin de semana en el centro de arte.
+La selección nacional ganó el partido por dos goles a cero.
+El gobierno presentó un plan para mejorar el transporte público en las grandes ciudades.
+Los científicos han descubierto una especie nueva en lo más profundo del océano.
+El tráfico es denso en la entrada norte de la ciudad por un accidente.
+La Agencia de Meteorología ha activado el aviso amarillo por fuertes vientos.
+Los precios de la vivienda siguen en aumento en las principales capitales.
+Una tormenta eléctrica dejó sin suministro a más de mil hogares.
+El festival de cine premió a una película realizada con muy pocos medios.
+La investigación concluyó que los hábitos de sueño influyen en el rendimiento escolar.
+Se inaugura hoy la feria del libro con más de cien casetas.
+Los vecinos protestaron por el ruido de las obras nocturnas.
+Los expertos recomiendan revisar las instalaciones antes de iniciar el invierno.
+La conferencia se retransmitirá en directo a través de la página web.
+# ---- Bloque 15: frases cortas y respuestas ----
+Sí, ahora mismo voy.
+No lo sé, pregúntaselo a ella.
+Espera un momento, por favor.
+Eso es lo que yo pensaba.
+Claro, no hay ningún problema.
+Todavía no he terminado.
+Ven aquí, que te lo enseño.
+No tengo ni idea.
+Aquí tienes, es todo tuyo.
+Ahora mismo no puedo, lo siento.
+Qué bonito, me encanta.
+Vamos a ver qué pasa.
+Pues no me lo esperaba.
+Con mucho gusto.
+Eso me parece muy bien.
+Mejor lo dejamos para luego.
+Ya casi estamos.
+Bueno, tampoco es para tanto.
+Dímelo otra vez, por favor.
+No pasa nada, tranquilo.
+Estoy de acuerdo contigo.
+Qué lástima, de verdad.
+Mañana lo vemos con calma.
+Ese es el problema.
+Claro, tiene sentido.
+Hoy no me apetece salir.
+Hace mucho calor aquí dentro.
+Me quedo con este.
+Vuelvo enseguida.
+Eso dependerá del tiempo.
+Pues claro que sí.
+Seguro que sí.
+Tal vez mañana.
+Nunca lo habría pensado.
+Por aquí, sígame.
+No quiero molestar.
+Me parece una gran idea.
+Ya lo sabía yo.
+Tranquilo, lo tengo controlado.
+Estoy muy cansado hoy.
+Hoy es lunes, ¿verdad?
+Perdona, ¿puedes repetirlo?
+Date la vuelta, que te escucho.
+Qué sorpresa verte aquí.
+Eso es imposible.
+Vale, me convences.
+Anda, pasa y siéntate.
+Más despacio, por favor.
+Lo importante es participar.
+Es un placer conocerte.
+Gracias, igualmente.
+Hasta pronto, cuídate mucho.
+Buenos días a todos.
+Buenas tardes, ¿en qué puedo ayudarle?
+¿Cómo estás hoy?
+Muy bien, gracias, ¿y tú?
+Sí, por favor.
+No, muchas gracias.
+Ahora o nunca.
+Eso ya lo veremos.
+Está más cerca de lo que parece.
+Te lo prometo.
+Venga, que no es tan difícil.
+Qué día más largo.
+Todo en orden por aquí.
+Dame un minuto y lo termino.
+Se acabó el tiempo.
+¿Dónde estás ahora mismo?
+Estoy llegando a casa.
+Mira qué cielo tan bonito.
+Eso nos pasa a todos.
+¿Seguro que quieres hacerlo?
+Cuenta con ello.
+No hay prisa, tómate tu tiempo.
+Qué buena noticia.
+Es cuestión de práctica.
+¡Adelante, está abierto!
+¡Silencio, por favor!
+¡Qué susto me has dado!
+¡Enhorabuena por tu trabajo!
+¡No te lo pierdas!
+¡Hasta mañana!
+# ---- Bloque 16: familia, amigos y relaciones ----
+Mi madre llama todos los domingos para preguntarme cómo estoy.
+Mis primos vienen a casa en agosto y la llenan de risas.
+Mi mejor amigo y yo nos conocemos desde la guardería.
+Mi abuela cuenta historias de cuando era niña y no había televisión.
+Mis hijos se han ido a la escuela con las mochilas más grandes que ellos.
+Mi tío tiene un huerto con tomates, calabacines y lechugas.
+Hace años que no veo a mi compañero de clase, pero lo recuerdo bien.
+Mi hermano mayor siempre me aconseja con paciencia.
+Mis suegros nos han invitado a comer el sábado en su casa del campo.
+Mi cuñada prepara una tarta de manzana espectacular.
+Los abuelos se sentaron en el banco a ver pasar a la gente.
+Mi vecina del tercero tiene un perro muy simpático que se llama Lucas.
+Todos los años, mis amigos y yo organizamos una comida de reencuentro.
+Mi sobrina acaba de cumplir cinco años y quiere ser astronauta.
+Hablé con mi padre por teléfono, y me dijo que todo iba bien.
+Mi hermana pequeña me escribe cartas aunque vivamos en la misma ciudad.
+En mi familia todos tienen un gran sentido del humor.
+Mi compañera de piso es muy ordenada y cocina de maravilla.
+Los domingos por la tarde jugamos a las cartas con mis tíos.
+He invitado a mis amigos a cenar y todavía no he preparado nada.
+Mis padres se conocieron en un viaje en tren hace más de cuarenta años.
+Mi mejor amiga se mudó al extranjero, pero hablamos casi a diario.
+El bebé de mis vecinos duerme poco, pero cuando sonríe lo perdonamos todo.
+Mi primo toca el violín desde los seis años.
+Mi abuelo me enseñó a pescar sentados en una roca junto al río.
+Mi mejor recuerdo de la infancia es la casa de mis abuelos en el pueblo.
+Mi marido y yo celebramos hoy quince años de casados.
+Mi hija ha aprobado la oposición y toda la familia lo ha celebrado.
+Mi amigo Pedro nunca llega puntual, pero siempre trae buenas historias.
+Mis compañeros de trabajo me regalaron un libro por mi cumpleaños.
+Mi mujer me dijo que me quería y me abrazó muy fuerte.
+Mis padres siempre me han apoyado en todas mis decisiones.
+Esta noche cenaremos todos en casa de mi hermana.
+Mi amiga Lucía dice que no hay nada mejor que reírse con los amigos.
+Ayer hablé con mi antigua profesora y me acordé de aquellos años.
+Mi perro y yo salimos a pasear a la misma hora todos los días.
+Los vecinos nos han traído un pastel para darnos la bienvenida.
+Mis amigos me están esperando en la puerta del cine.
+A mi madre le encanta cuidar las flores del balcón.
+Mi abuela me hizo un jersey de lana de color verde.
+Mi hermano y yo nos peleábamos de niños, pero ahora nos llevamos muy bien.
+Hoy he recibido una carta de un viejo amigo que vive en Argentina.
+La boda será en septiembre, en una finca rodeada de olivos.
+Mi tía me regaló un reloj que había sido de mi abuelo.
+Mis padres vendieron la casa y se fueron a vivir cerca del mar.
+Mi hermana cocina mejor que yo, y lo sabe perfectamente.
+Quisiera presentarte a un amigo que lleva años queriendo conocerte.
+Nos reunimos en casa de mi madre para celebrar su cumpleaños.
+Mi amigo me prestó su bicicleta para ir hasta el pueblo.
+Mi profesor de música me enseñó a escuchar de verdad.
+Los fines de semana me gusta visitar a mi abuela y llevarle bombones.
+# ---- Bloque 17: ciudad, compras y transporte ----
+Voy a comprar el pan y el periódico en el quiosco de la esquina.
+La tienda de ropa abre a las diez y cierra a las ocho y media.
+¿Tiene esta camisa en una talla más grande?
+Necesito unos zapatos cómodos para caminar por la ciudad.
+Perdone, ¿puede decirme cómo llegar a la plaza mayor?
+El metro es la manera más rápida de moverse por la ciudad.
+Cruzamos el parque y luego giramos a la derecha, junto a la panadería.
+Quisiera un billete de ida y vuelta para el viernes por la mañana.
+El semáforo está en rojo, así que esperemos un momento.
+Alquilamos un coche para recorrer la costa durante una semana.
+La farmacia de guardia está en la calle del Carmen, número doce.
+Dejé la bicicleta atada al poste, junto a la entrada del banco.
+Hay mucha cola en la caja, ¿probamos con la otra?
+La panadera nos regaló una barra de pan todavía caliente.
+El tranvía pasa cada diez minutos y para en la puerta del hospital.
+Esta ciudad tiene muchos parques y una gran vida cultural.
+Aparcar en el centro es un auténtico quebradero de cabeza.
+Me he comprado un abrigo en las rebajas a mitad de precio.
+En la esquina hay un café pequeño con unas tartas riquísimas.
+La estación de autobuses está al lado del mercado municipal.
+Llevé la ropa a la tintorería y la recojo el miércoles.
+El taxi nos dejó en la puerta del hotel con las maletas.
+Si no encuentras sitio, deja el coche en el aparcamiento subterráneo.
+¿Aceptan tarjeta o solo pagan en efectivo?
+El mercado de los domingos está lleno de puestos y de gente.
+Hay obras en la avenida y han cortado un carril.
+Tenemos que ir a correos a recoger un paquete certificado.
+La peluquería está cerrada por vacaciones hasta mediados de agosto.
+Fuimos de compras y acabamos comprando cosas que no necesitábamos.
+En el escaparate había una lámpara antigua preciosa.
+Me ha costado encontrar una librería que tenga ese título.
+La parada está justo enfrente del ayuntamiento.
+El cajero automático no funciona; busca otro en la calle de al lado.
+La heladería de la plaza vende sabores que nunca había probado.
+La tienda de la esquina vende fruta, verdura y productos de la tierra.
+Me gustaría cambiar este jersey porque me queda pequeño.
+El conductor del autobús saludó a todos los pasajeros al subir.
+El parque estaba lleno de niños, patinetes y cometas.
+Las calles del casco antiguo son estrechas y tienen mucho encanto.
+En esta cafetería ponen la mejor tortilla de la zona.
+Vive en un piso pequeño pero muy luminoso, cerca de la estación.
+Hemos tardado una hora en encontrar aparcamiento cerca del teatro.
+Los fines de semana la zona peatonal se llena de músicos callejeros.
+En la tienda de al lado venden pilas, linternas y herramientas.
+El mapa indica que el museo está a cinco minutos andando.
+He olvidado el paraguas en el autobús y ahora llueve a cántaros.
+Para llegar al aeropuerto tomaremos el tren de cercanías.
+Quiero una habitación doble con baño para tres noches.
+La recepcionista nos dio un plano de la ciudad y una tarjeta.
+Se me ha pinchado una rueda de la bici justo antes de llegar.
+En el barrio hay una escuela, un centro de salud y una pequeña biblioteca.
+# ---- Bloque 18: ciencia, historia y curiosidades ----
+La Tierra tarda trescientos sesenta y cinco días en dar una vuelta al Sol.
+El agua hierve a cien grados al nivel del mar.
+Los dinosaurios desaparecieron hace unos sesenta y cinco millones de años.
+La luz del Sol tarda ocho minutos en llegar hasta nosotros.
+Las abejas son fundamentales para la polinización de muchas plantas.
+El corazón humano late unas cien mil veces al día.
+En la Edad Media, los monjes copiaban los libros a mano.
+La imprenta cambió el mundo al permitir que los libros llegaran a más gente.
+El Quijote, publicado en el siglo diecisiete, es una de las novelas más importantes de la literatura.
+Los romanos construyeron acueductos y calzadas que todavía se conservan.
+Los glaciares se están derritiendo cada vez más deprisa.
+El cerebro necesita descansar para consolidar lo que ha aprendido durante el día.
+Las ballenas azules son los animales más grandes que han existido.
+Los volcanes expulsan lava, ceniza y gases desde el interior de la Tierra.
+El primer ser humano en pisar la Luna fue Neil Armstrong, en mil novecientos sesenta y nueve.
+Los árboles absorben dióxido de carbono y producen oxígeno.
+Las estrellas que vemos de noche están a distancias enormes.
+Los murciélagos usan el sonido para orientarse en la oscuridad.
+El idioma español lo hablan más de quinientos millones de personas.
+Los antiguos egipcios construyeron pirámides con enormes bloques de piedra.
+El agua de los océanos cubre más de dos tercios del planeta.
+Los relojes de sol marcaban la hora siguiendo el movimiento de la sombra.
+Las mariposas pasan por cuatro etapas antes de convertirse en adultas.
+El sonido viaja más deprisa en el agua que en el aire.
+En el desierto del Sahara puede hacer mucho calor de día y mucho frío de noche.
+La electricidad llegó a las casas a finales del siglo diecinueve.
+Un eclipse ocurre cuando la Luna se interpone entre el Sol y la Tierra.
+Los pulpos tienen tres corazones y una enorme capacidad para aprender.
+El mapa del tesoro mostraba una isla con una cruz roja.
+Los inventos más útiles suelen nacer de problemas muy sencillos.
+Los coches eléctricos no emiten humo y casi no hacen ruido.
+El Camino de Santiago recorre cientos de kilómetros a través de pueblos y bosques.
+La primera vuelta al mundo tardó casi tres años en completarse.
+Los océanos guardan misterios que todavía no hemos descubierto.
+Los lobos viven en manadas y se comunican con aullidos.
+Los copos de nieve tienen forma hexagonal y no hay dos iguales.
+La gravedad es la fuerza que nos mantiene pegados al suelo.
+Las primeras civilizaciones nacieron a orillas de grandes ríos.
+La música ayuda a recordar los momentos más importantes de nuestra vida.
+Las plantas necesitan luz, agua y nutrientes para crecer.
+La Vía Láctea contiene cientos de miles de millones de estrellas.
+# ---- Bloque 19: humor, imaginación y situaciones ----
+Si los gatos hablaran, seguramente pedirían más comida y menos explicaciones.
+Mi paraguas tiene más personalidad que muchas personas que conozco.
+Anoche soñé que volaba sobre mi ciudad con un sombrero enorme.
+Un pingüino entró en un bar y pidió un helado de limón.
+¿Qué le dice un jardinero a otro? Disfrutemos mientras podamos.
+El mago sacó de la chistera un conejo, una paloma y un calcetín.
+Prefiero llegar tarde a la fiesta que llegar pronto y tener que ayudar.
+Mi despertador tiene un talento especial para sonar justo cuando mejor duermo.
+Si me tocara la lotería, compraría una casa con una biblioteca gigante.
+El robot de la película hablaba con una voz metálica muy graciosa.
+Le dije al camarero que quería algo ligero, y me trajo una ensalada gigante.
+Los lunes por la mañana deberían empezar a mediodía.
+El mono se puso las gafas del profesor y todos nos echamos a reír.
+Si pudiera elegir un superpoder, escogería el de no necesitar dormir.
+Una vez me perdí en mi propio barrio y tuve que preguntar por mi calle.
+Mi vecino ensaya con la trompeta justo a la hora de la siesta.
+El abuelo aseguraba que de joven había corrido más rápido que un tren.
+Si fuera invisible, me quedaría en casa leyendo tranquilamente.
+El dragón de la leyenda resultó ser un lagarto muy tímido.
+El loro de la tienda repetía todo lo que decía el dueño.
+Me levanté con el pie izquierdo y todo el día me salió al revés.
+Mi gata ha decidido que el teclado del ordenador es su cama favorita.
+Un día me gustaría viajar en un globo y mirar el mundo desde arriba.
+En un planeta lejano, las nubes eran de color violeta.
+El detective cogió su sombrero, su lupa y una buena dosis de paciencia.
+Si el tiempo fuera dinero, todos seríamos más cuidadosos con las prisas.
+La tortuga y la liebre acabaron siendo muy buenas amigas.
+El fantasma de la casa vieja no asustaba a nadie, porque estaba muy resfriado.
+El cartero me trajo un paquete sin remitente y con muchísimas pegatinas.
+Mi sueño secreto es tener una casa en un faro con vistas al océano.
+Me dijo que había visto un platillo volante, pero era la luna llena.
+La sirena cantaba tan mal que los peces se fueron a otro mar.
+Aquel payaso hacía reír a todos, incluso a los que iban a regañarle.
+Una estrella fugaz cruzó el cielo y todos pedimos un deseo en silencio.
+El rey estaba tan despistado que olvidó dónde había dejado su corona.
+Mi coche tiene nombre, y creo que se enfada cuando le hablo mal.
+Los patos cruzaron la carretera en fila india, y el tráfico se detuvo.
+Ojalá los días tuvieran veintiocho horas y los fines de semana, cuatro días.
+Si te pierdes en el bosque, no te asustes: respira, escucha y sigue el río.
+Esa noche las luciérnagas encendieron el jardín entero.
+Dijo que volvería en cinco minutos, y de eso hace ya tres horas.
+Hay quien duerme con calcetines, y quien jura que eso es de locos.
+# ---- Bloque 20: clima, estaciones y tiempo ----
+Hoy amaneció nublado, pero a media mañana salió el sol.
+Dicen que el fin de semana lloverá en todo el norte.
+El verano pasado hizo un calor insoportable durante varias semanas.
+En invierno anochece muy temprano y las tardes se hacen cortas.
+La primavera llena las calles de flores, de abejas y de alergias.
+Ha helado esta noche, y los cristales del coche amanecieron cubiertos de escarcha.
+Sopla un viento fresco que mueve las hojas de los árboles.
+Menos mal que he traído el paraguas, porque está cayendo un chaparrón.
+Hay niebla espesa en la carretera, conduce con cuidado.
+El otoño es mi estación favorita, por los colores y por el olor a lluvia.
+Este año las lluvias han llegado tarde y han sido muy intensas.
+Se espera una ola de calor a partir del miércoles.
+Nevó toda la noche, y por la mañana la ciudad estaba en silencio.
+Brilla el sol, no hay una nube y la temperatura es perfecta.
+La humedad hace que el calor parezca todavía más fuerte.
+El pronóstico anuncia tormentas aisladas por la tarde.
+En el campo, las noches de verano son frescas y llenas de grillos.
+A partir de octubre empieza a refrescar y hay que sacar la ropa de abrigo.
+El cielo se cubrió de nubes oscuras y empezaron a caer gotas gordas.
+Después de la lluvia, el aire huele a tierra mojada.
+Las olas de frío obligaron a cerrar varias carreteras de montaña.
+El arcoíris apareció justo cuando dejó de llover.
+Los días de invierno, nada como una manta y una taza de chocolate caliente.
+Cada estación tiene su propio encanto, y todas pasan demasiado rápido.
+Con este calor, lo único que apetece es una sombra y algo fresco.
+El granizo golpeó los tejados con un estruendo tremendo.
+En las noches despejadas se pueden ver miles de estrellas.
+El sol de la tarde dibujaba sombras largas sobre el patio.
+Octubre trajo las primeras heladas y el humo de las chimeneas.
+Mañana se prevé un día soleado, con vientos flojos y temperaturas suaves.
