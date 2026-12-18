@@ -28,6 +28,7 @@ object Efectos {
 
     fun procesar(entrada: FloatArray, fm: Int, p: Perfil): Resultado {
         var x = entrada.copyOf()
+        if (Limpieza.hay(p)) x = Limpieza.aplicar(x, fm, p)
         if (abs(p.tamano) > 0.01f) x = remuestrear(x, fm, razon(p))
         if (abs(p.afinacion) > 0.05f) x = EfectosExtra.cambiarTono(x, fm, p.afinacion)
         val cuerpo = x.size
