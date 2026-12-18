@@ -239,7 +239,10 @@ object EfectosExtra {
             }
             len = len shl 1
         }
-        if (inversa) for (i in 0 until n) { re[i] /= n; im[i] /= n }
+        if (inversa) {
+            val inv = 1.0 / n
+            for (i in 0 until n) { re[i] = re[i] * inv; im[i] = im[i] * inv }
+        }
     }
 
     // ---------------------------------------------------------------- efectos de carácter
