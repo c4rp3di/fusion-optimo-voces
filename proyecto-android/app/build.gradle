@@ -11,7 +11,7 @@ android {
         applicationId 'com.optimo.voces'
         minSdk 26
         targetSdk 34
-        versionCode 8
+        versionCode 9
         versionName '1.3.0'
         // ONNX Runtime solo trae el binario nativo de 64 bits (el de tu 13T Pro): APK mas pequeno
         ndk {
