@@ -41,16 +41,27 @@ class Perfil(
 
     // ---- Motor ----
     /** Id de un modelo neuronal importado (.onnx de Piper). Vacío = habla el motor base del sistema. */
-    var modelo: String = ""
+    var modelo: String = "",
+
+    // ---- Efectos y entornos (1.3.0) ----
+    var afinacion: Float = 0f,      // -12..12  semitonos: cambia el tono SIN cambiar la velocidad ni el timbre
+    var efecto: String = "",        // id de EfectosExtra.EFECTOS; vacío = ninguno
+    var efectoInt: Float = 0.7f,    // 0..1
+    var entorno: String = "",       // id de EfectosExtra.ENTORNOS; vacío = ninguno
+    var entornoInt: Float = 0.35f,  // 0..1
+    var ecualizador: String = ""    // id de EfectosExtra.ECUALIZADORES; vacío = ninguno
 ) {
     fun copia(): Perfil = Perfil(
         id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
-        robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo
+        robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo,
+        afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador
     )
 
     /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
     fun sinEfectos(): Boolean =
         Math.abs(tamano) < 0.01f && pasoAlto <= 0f && pasoBajo <= 0f && distorsion < 0.01f && bits >= 16 &&
             reduccion <= 1 && robot < 0.01f && coro < 0.01f && (ecoMezcla < 0.01f || ecoRep < 0.01f) &&
-            reverbMezcla < 0.01f && Math.abs(volumen - 1f) < 0.01f
+            reverbMezcla < 0.01f && Math.abs(volumen - 1f) < 0.01f &&
+            Math.abs(afinacion) < 0.05f && (efecto.isEmpty() || efectoInt < 0.01f) && (entorno.isEmpty() || entornoInt < 0.01f) &&
+            ecualizador.isEmpty()
 }
