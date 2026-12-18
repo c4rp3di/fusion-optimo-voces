@@ -116,6 +116,8 @@ object Almacen {
         o.put("robot", p.robot.toDouble()); o.put("robotHz", p.robotHz.toDouble()); o.put("coro", p.coro.toDouble())
         o.put("ecoMs", p.ecoMs); o.put("ecoRep", p.ecoRep.toDouble()); o.put("ecoMezcla", p.ecoMezcla.toDouble())
         o.put("reverbSala", p.reverbSala.toDouble()); o.put("reverbAmort", p.reverbAmort.toDouble()); o.put("reverbMezcla", p.reverbMezcla.toDouble())
+        o.put("afinacion", p.afinacion.toDouble()); o.put("efecto", p.efecto); o.put("efectoInt", p.efectoInt.toDouble())
+        o.put("entorno", p.entorno); o.put("entornoInt", p.entornoInt.toDouble()); o.put("ecualizador", p.ecualizador)
         return o
     }
 
@@ -143,7 +145,13 @@ object Almacen {
             reverbSala = num(o, "reverbSala", d.reverbSala, 0f, 1f),
             reverbAmort = num(o, "reverbAmort", d.reverbAmort, 0f, 1f),
             reverbMezcla = num(o, "reverbMezcla", d.reverbMezcla, 0f, 1f),
-            modelo = o.optString("modelo", "")
+            modelo = o.optString("modelo", ""),
+            afinacion = num(o, "afinacion", d.afinacion, -12f, 12f),
+            efecto = o.optString("efecto", "").let { if (EfectosExtra.efectoValido(it)) it else "" },
+            efectoInt = num(o, "efectoInt", d.efectoInt, 0f, 1f),
+            entorno = o.optString("entorno", "").let { if (EfectosExtra.entornoValido(it)) it else "" },
+            entornoInt = num(o, "entornoInt", d.entornoInt, 0f, 1f),
+            ecualizador = o.optString("ecualizador", "").let { if (EfectosExtra.ecualizadorValido(it)) it else "" }
         )
     }
 }
