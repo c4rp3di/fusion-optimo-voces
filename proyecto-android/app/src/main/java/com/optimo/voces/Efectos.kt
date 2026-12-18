@@ -15,7 +15,8 @@ import kotlin.math.tanh
 
 /**
  * Cadena de efectos sobre audio mono en coma flotante. Lógica pura (sin Android).
- * Orden: tamaño de garganta -> filtros -> bits -> robot -> distorsión -> coro -> eco -> reverb -> volumen y limitador.
+ * Orden: tamaño de garganta -> afinación -> filtros -> bits -> robot -> distorsión -> coro -> efecto de carácter -> eco -> reverb ->
+ * entorno -> ecualizador -> volumen y limitador.
  */
 object Efectos {
 
@@ -28,6 +29,7 @@ object Efectos {
     fun procesar(entrada: FloatArray, fm: Int, p: Perfil): Resultado {
         var x = entrada.copyOf()
         if (abs(p.tamano) > 0.01f) x = remuestrear(x, fm, razon(p))
+        if (abs(p.afinacion) > 0.05f) x = EfectosExtra.cambiarTono(x, fm, p.afinacion)
         val cuerpo = x.size
 
         if (p.pasoAlto > 20f) {
@@ -42,8 +44,11 @@ object Efectos {
         if (p.robot > 0.01f) x = robot(x, fm, p.robotHz, p.robot)
         if (p.distorsion > 0.01f) x = distorsion(x, p.distorsion)
         if (p.coro > 0.01f) x = coro(x, fm, p.coro)
+        if (p.efecto.isNotEmpty() && p.efectoInt > 0.01f) x = EfectosExtra.efecto(x, fm, p.efecto, p.efectoInt)
         if (p.ecoMezcla > 0.01f && p.ecoRep > 0.01f) x = eco(x, fm, p.ecoMs, p.ecoRep, p.ecoMezcla)
         if (p.reverbMezcla > 0.01f) x = reverb(x, fm, p.reverbSala, p.reverbAmort, p.reverbMezcla)
+        if (p.entorno.isNotEmpty() && p.entornoInt > 0.01f) x = EfectosExtra.entorno(x, fm, p.entorno, p.entornoInt)
+        if (p.ecualizador.isNotEmpty()) x = EfectosExtra.ecualizar(x, fm, p.ecualizador)
 
         val v = p.volumen
         for (i in x.indices) x[i] = limitar(x[i] * v)
