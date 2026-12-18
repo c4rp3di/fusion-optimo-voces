@@ -211,7 +211,7 @@ object EfectosExtra {
 
     // ---------------------------------------------------------------- FFT (potencia de 2)
 
-    private fun fft(re: DoubleArray, im: DoubleArray, inversa: Boolean) {
+    internal fun fft(re: DoubleArray, im: DoubleArray, inversa: Boolean) {
         val n = re.size
         var j = 0
         for (i in 1 until n) {
