@@ -49,12 +49,18 @@ class Perfil(
     var efectoInt: Float = 0.7f,    // 0..1
     var entorno: String = "",       // id de EfectosExtra.ENTORNOS; vacío = ninguno
     var entornoInt: Float = 0.35f,  // 0..1
-    var ecualizador: String = ""    // id de EfectosExtra.ECUALIZADORES; vacío = ninguno
+    var ecualizador: String = "",   // id de EfectosExtra.ECUALIZADORES; vacío = ninguno
+
+    // ---- Limpieza (1.3.0) ----
+    var limpiaRuido: Float = 0f,    // 0..1  reducción de ruido de fondo
+    var puerta: Float = 0f,         // 0..1  puerta de ruido (silencia los huecos)
+    var siseo: Float = 0f,          // 0..1  suaviza las "s" estridentes
+    var igualar: Float = 0f         // 0..1  iguala el volumen entre frases
 ) {
     fun copia(): Perfil = Perfil(
         id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
         robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo,
-        afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador
+        afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador, limpiaRuido, puerta, siseo, igualar
     )
 
     /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
@@ -63,5 +69,5 @@ class Perfil(
             reduccion <= 1 && robot < 0.01f && coro < 0.01f && (ecoMezcla < 0.01f || ecoRep < 0.01f) &&
             reverbMezcla < 0.01f && Math.abs(volumen - 1f) < 0.01f &&
             Math.abs(afinacion) < 0.05f && (efecto.isEmpty() || efectoInt < 0.01f) && (entorno.isEmpty() || entornoInt < 0.01f) &&
-            ecualizador.isEmpty()
+            ecualizador.isEmpty() && limpiaRuido < 0.01f && puerta < 0.01f && siseo < 0.01f && igualar < 0.01f
 }
