@@ -118,6 +118,8 @@ object Almacen {
         o.put("reverbSala", p.reverbSala.toDouble()); o.put("reverbAmort", p.reverbAmort.toDouble()); o.put("reverbMezcla", p.reverbMezcla.toDouble())
         o.put("afinacion", p.afinacion.toDouble()); o.put("efecto", p.efecto); o.put("efectoInt", p.efectoInt.toDouble())
         o.put("entorno", p.entorno); o.put("entornoInt", p.entornoInt.toDouble()); o.put("ecualizador", p.ecualizador)
+        o.put("limpiaRuido", p.limpiaRuido.toDouble()); o.put("puerta", p.puerta.toDouble())
+        o.put("siseo", p.siseo.toDouble()); o.put("igualar", p.igualar.toDouble())
         return o
     }
 
@@ -151,7 +153,11 @@ object Almacen {
             efectoInt = num(o, "efectoInt", d.efectoInt, 0f, 1f),
             entorno = o.optString("entorno", "").let { if (EfectosExtra.entornoValido(it)) it else "" },
             entornoInt = num(o, "entornoInt", d.entornoInt, 0f, 1f),
-            ecualizador = o.optString("ecualizador", "").let { if (EfectosExtra.ecualizadorValido(it)) it else "" }
+            ecualizador = o.optString("ecualizador", "").let { if (EfectosExtra.ecualizadorValido(it)) it else "" },
+            limpiaRuido = num(o, "limpiaRuido", d.limpiaRuido, 0f, 1f),
+            puerta = num(o, "puerta", d.puerta, 0f, 1f),
+            siseo = num(o, "siseo", d.siseo, 0f, 1f),
+            igualar = num(o, "igualar", d.igualar, 0f, 1f)
         )
     }
 }
