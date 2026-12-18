@@ -83,12 +83,30 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J=(m,...a)=>{try{const r=V[m](...a);return typeof r==='string'&&(r[0]==='{'||r[0]==='[')?JSON.parse(r):r}catch(e){return 'error:'+e.message}};
 
+// Catálogos (mismos ids que EfectosExtra.kt)
+const CAT={
+ efecto:{t:'Efecto',op:[['telefono','Teléfono'],['g711mu','Línea digital (µ-law)'],['g711a','Línea digital (A-law)'],['radiotactica','Radio táctica'],['radiofm','Radio FM'],['cinta','Cinta de casete'],['flanger','Flanger'],['armonizador','Armonizador (acorde)'],['robotespectral','Robot espectral'],['glitch','Fallo digital']]},
+ entorno:{t:'Lugar',op:[['sala','Habitación'],['salon','Salón'],['bano','Baño'],['escenario','Escenario'],['auditorio','Sala de conciertos'],['hangar','Hangar'],['catedral','Catedral'],['estadio','Estadio'],['mazmorra','Mazmorra'],['tunel','Túnel'],['cueva','Cueva'],['alcantarilla','Alcantarilla'],['callejon','Callejón'],['bosque','Bosque'],['canon','Cañón'],['piscina','Piscina'],['bajoagua','Bajo el agua'],['aguaprofunda','Aguas profundas'],['apagada','Tras una pared'],['interior','Voz interior'],['reverb','Reverberación'],['eco','Eco'],['dobleeco','Doble eco']]},
+ ecualizador:{t:'Altavoz',op:[['reloj','Reloj / pulsera'],['movil','Altavoz de móvil'],['auriculares','Auriculares'],['bt-peq','Altavoz bluetooth pequeño'],['bt-med','Altavoz bluetooth mediano'],['cine-casa','Equipo de música'],['coche','Coche'],['telefonia','Línea telefónica']]}
+};
+// Plantillas que se pueden añadir con un toque (no sustituyen a tus voces)
+const PLANTILLAS=[
+ {nombre:'Radio FM',efecto:'radiofm',efectoInt:.9},{nombre:'Walkie-talkie',efecto:'radiotactica',efectoInt:.9},
+ {nombre:'Cinta vieja',efecto:'cinta',efectoInt:.85},{nombre:'Llamada telefónica',efecto:'g711mu',efectoInt:1,ecualizador:'telefonia'},
+ {nombre:'Catedral',entorno:'catedral',entornoInt:.6},{nombre:'Submarino',entorno:'bajoagua',entornoInt:.8},
+ {nombre:'Voz interior',entorno:'interior',entornoInt:.8},{nombre:'Tras la pared',entorno:'apagada',entornoInt:.9},
+ {nombre:'Eco de cañón',entorno:'canon',entornoInt:.6},{nombre:'Cueva profunda',entorno:'cueva',entornoInt:.6,afinacion:-3},
+ {nombre:'Coro de acorde',efecto:'armonizador',efectoInt:.8},{nombre:'Robot espectral',efecto:'robotespectral',efectoInt:.85},
+ {nombre:'Fallo digital',efecto:'glitch',efectoInt:.7},{nombre:'Altavoz de móvil',ecualizador:'movil'}
+];
+
 // Todos los ajustes de una voz: clave, texto, rango, paso, neutro, formato
 const CTRL=[
  {g:'Ritmo y tono'},
  {k:'velocidad',t:'Velocidad',min:.5,max:2,st:.05,d:1,f:v=>v.toFixed(2)+'×'},
  {k:'tono',t:'Tono (del motor base)',min:.5,max:2,st:.05,d:1,f:v=>v.toFixed(2)},
  {k:'tamano',t:'Tamaño de garganta (tono + timbre)',min:-12,max:12,st:.5,d:0,f:v=>(v>0?'+':'')+v+' st'},
+ {k:'afinacion',t:'Afinación (tono sin cambiar velocidad ni timbre)',min:-12,max:12,st:.5,d:0,f:v=>(v>0?'+':'')+v+' st'},
  {k:'volumen',t:'Volumen',min:.2,max:2,st:.05,d:1,f:v=>v.toFixed(2)+'×'},
  {g:'Filtros'},
  {k:'pasoAlto',t:'Quitar graves',min:0,max:1500,st:10,d:0,f:v=>v?v+' Hz':'apagado'},
@@ -100,6 +118,9 @@ const CTRL=[
  {k:'robot',t:'Robot',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
  {k:'robotHz',t:'Robot: frecuencia',min:20,max:400,st:5,d:60,f:v=>v+' Hz'},
  {k:'coro',t:'Coro',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
+ {g:'Efecto de carácter'},
+ {sel:'efecto'},
+ {k:'efectoInt',t:'Intensidad del efecto',min:0,max:1,st:.01,d:.7,f:v=>Math.round(v*100)+'%',si:'efecto'},
  {g:'Eco'},
  {k:'ecoMs',t:'Retardo',min:50,max:1000,st:10,d:250,f:v=>v+' ms'},
  {k:'ecoRep',t:'Repeticiones',min:0,max:.9,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
@@ -107,10 +128,15 @@ const CTRL=[
  {g:'Reverberación'},
  {k:'reverbSala',t:'Tamaño de la sala',min:0,max:1,st:.01,d:.5,f:v=>Math.round(v*100)+'%'},
  {k:'reverbAmort',t:'Amortiguación',min:0,max:1,st:.01,d:.5,f:v=>Math.round(v*100)+'%'},
- {k:'reverbMezcla',t:'Cantidad de reverb',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'}
+ {k:'reverbMezcla',t:'Cantidad de reverb',min:0,max:1,st:.01,d:0,f:v=>Math.round(v*100)+'%'},
+ {g:'Lugar'},
+ {sel:'entorno'},
+ {k:'entornoInt',t:'Cantidad de ambiente',min:0,max:1,st:.01,d:.35,f:v=>Math.round(v*100)+'%',si:'entorno'},
+ {g:'Cómo se oye (altavoz)'},
+ {sel:'ecualizador'}
 ];
 const NUM=CTRL.filter(c=>c.k);
-const nuevoPerfil=()=>{const p={id:'p'+Date.now().toString(36),nombre:'Voz nueva',vozBase:''};NUM.forEach(c=>p[c.k]=c.d);return p};
+const nuevoPerfil=()=>{const p={id:'p'+Date.now().toString(36),nombre:'Voz nueva',vozBase:'',efecto:'',entorno:'',ecualizador:''};NUM.forEach(c=>p[c.k]=c.d);return p};
 const val=(p,c)=>p[c.k]===undefined?c.d:p[c.k];
 
 let S={perfiles:[],activo:'',modelos:[],motores:[],motorEstado:'',motorDefecto:'',optimo:false};
@@ -159,6 +185,8 @@ function vVoces(){
   const prueba=estadoPrueba==='error'?`<div class="msg mal">${esc(window._errPrueba||'Error')}</div>`:'';
   return `<h1>Tus voces</h1><p class="mut peq">Cada voz es el motor base + ajustes y efectos. La marcada con ✓ es la que usan las apps (como Optimo) al leer.</p>${aviso}${prueba}
   <div class="fila w"><button class="b p" onclick="editar(null)">＋ Nueva</button><button class="b" onclick="aleatoria()">🎲 Aleatoria</button></div>
+  <details class="card" style="margin-top:8px"><summary>Plantillas con efectos y lugares</summary><p class="peq mut">Toca una para añadirla a tu lista; después puedes editarla.</p>
+    <div class="fila w">${PLANTILLAS.map((t,i)=>`<button class="b" onclick="anadirPlantilla(${i})">＋ ${esc(t.nombre)}</button>`).join('')}</div></details>
   ${S.perfiles.map(p=>`<div class="card ${p.id===S.activo?'act':''}">
     <div class="fila sep"><b>${esc(p.nombre)}</b>${p.id===S.activo?'<span class="chip ok">✓ voz activa</span>':''}</div>
     <div>${resumen(p)}</div>
@@ -182,18 +210,27 @@ function aleatoria(){const p=nuevoPerfil();const n=S.perfiles.filter(x=>/^Aleato
   if(Math.random()<.4){p.coro=+rnd(.2,.7).toFixed(2)}
   if(Math.random()<.4){p.reverbMezcla=+rnd(.15,.55).toFixed(2);p.reverbSala=+rnd(.3,1).toFixed(2)}
   if(Math.random()<.3){p.ecoMezcla=+rnd(.2,.5).toFixed(2);p.ecoRep=+rnd(.25,.6).toFixed(2);p.ecoMs=Math.round(rnd(120,500)/10)*10}
+  if(Math.random()<.25){const o=CAT.efecto.op;p.efecto=o[Math.floor(Math.random()*o.length)][0];p.efectoInt=+rnd(.4,.9).toFixed(2)}
+  if(Math.random()<.25){const o=CAT.entorno.op;p.entorno=o[Math.floor(Math.random()*o.length)][0];p.entornoInt=+rnd(.25,.6).toFixed(2)}
   editar(null,p)}
+
+// ---------------------------------------------------------------- plantillas
+function anadirPlantilla(i){const t=PLANTILLAS[i];const p=nuevoPerfil();Object.assign(p,t);
+  const n=S.perfiles.filter(x=>x.nombre===t.nombre||x.nombre.startsWith(t.nombre+' (')).length;if(n)p.nombre=t.nombre+' ('+(n+1)+')';
+  J('guardarPerfil',JSON.stringify(p));refrescar()}
 
 // ---------------------------------------------------------------- editor de voz (hoja)
 function editar(id,pre){editando=pre?pre:(id?JSON.parse(JSON.stringify(S.perfiles.find(x=>x.id===id))):nuevoPerfil());
   NUM.forEach(c=>{if(editando[c.k]===undefined)editando[c.k]=c.d});
+  ['efecto','entorno','ecualizador'].forEach(k=>{if(typeof editando[k]!=='string')editando[k]=''});
   vocesBase=[];J('vocesBase',idiomaPrueba);$('#hoja').classList.add('on');pintarHoja()}
 function cerrarEditor(){J('parar');editando=null;estadoPrueba='fin';$('#hoja').classList.remove('on');pintar()}
 function pintarHoja(){if(!editando)return;const p=editando;const h=$('#hoja');const y=h.scrollTop;
   const existe=S.perfiles.some(x=>x.id===p.id);
   const sl=c=>(p.modelo&&c.k==='tono')?'':`<div class="ctl"><label>${c.t}<span id="v_${c.k}">${c.f(val(p,c))}</span></label>
     <input type="range" min="${c.min}" max="${c.max}" step="${c.st}" value="${val(p,c)}" oninput="cambia('${c.k}',this.value)"></div>`;
-  const grupos=CTRL.map(c=>c.g?`<h2>${c.g}</h2>`:sl(c)).join('');
+  const selc=c=>{const k=CAT[c.sel];return `<div class="ctl"><label>${k.t}</label><select onchange="editando.${c.sel}=this.value;pintarHoja()"><option value="">Ninguno</option>${k.op.map(o=>`<option value="${o[0]}" ${o[0]===p[c.sel]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`};
+  const grupos=CTRL.map(c=>c.g?`<h2>${c.g}</h2>`:c.sel?selc(c):(c.si&&!p[c.si])?'':sl(c)).join('');
   const ocupado=estadoPrueba==='sintetizando'||estadoPrueba==='sonando';
   const otras=S.perfiles.filter(x=>x.id!==p.id);
   h.innerHTML=`<div class="fila sep"><h1>${existe?'Editar voz':'Nueva voz'}</h1><button class="b" onclick="cerrarEditor()">✕ Cerrar</button></div>
@@ -221,7 +258,7 @@ function pintarHoja(){if(!editando)return;const p=editando;const h=$('#hoja');co
     ${existe?`<button class="b r" onclick="borrarEditor()">Borrar</button>`:''}</div>`;
   h.scrollTop=y}
 function cambia(k,v){const c=NUM.find(x=>x.k===k);editando[k]=(k==='bits'||k==='reduccion'||k==='ecoMs')?parseInt(v):parseFloat(v);const e=$('#v_'+k);if(e)e.textContent=c.f(editando[k])}
-function restablecer(){NUM.forEach(c=>editando[c.k]=c.d);pintarHoja()}
+function restablecer(){NUM.forEach(c=>editando[c.k]=c.d);editando.efecto='';editando.entorno='';editando.ecualizador='';pintarHoja()}
 function guardarEditor(){if(!editando.nombre.trim())editando.nombre='Voz sin nombre';J('guardarPerfil',JSON.stringify(editando));cerrarEditor();refrescar()}
 /* Diálogos propios: en el WebView de la app confirm() y alert() no hacen nada (sin WebChromeClient), así que no se usan. */
 function dialogo(texto,botones){let d=$('#dlg');if(!d){d=document.createElement('div');d.id='dlg';d.className='dlg';document.body.appendChild(d)}
@@ -234,7 +271,7 @@ function borrarEditor(){if(S.perfiles.length<=1){aviso('Tiene que quedar al meno
 function mezclar(){const o=S.perfiles.find(x=>x.id===$('#mezA').value);const t=parseFloat($('#mezT').value);if(!o)return;
   const m=JSON.parse(JSON.stringify(editando));m.id='p'+Date.now().toString(36);m.nombre=editando.nombre+' + '+o.nombre;
   NUM.forEach(c=>{let a=val(editando,c),b=val(o,c),r=a+(b-a)*t;if(c.k==='bits'||c.k==='reduccion'||c.k==='ecoMs')r=Math.round(r);else r=Math.round(r*100)/100;m[c.k]=r});
-  if(t>=.5)m.vozBase=o.vozBase||'';editando=m;pintarHoja()}
+  if(t>=.5){m.vozBase=o.vozBase||'';['efecto','entorno','ecualizador'].forEach(k=>m[k]=o[k]||'')}editando=m;pintarHoja()}
 
 // ---------------------------------------------------------------- pestaña MI VOZ
 function cargarDataset(){const f=J('frases');if(f&&f.base)frases=f.base.concat(f.propias||[]);
