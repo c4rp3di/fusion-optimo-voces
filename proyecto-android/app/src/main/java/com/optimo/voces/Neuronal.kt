@@ -23,7 +23,7 @@ class Neuronal private constructor(
     private val hablantes: Int
 ) {
     /** Habla [texto]; [ritmo] 1 = normal, >1 más rápido. Devuelve null si falla (el motivo queda en [ultimoError]). */
-    fun sintetizar(texto: String, ritmo: Float, cancelado: () -> Boolean): Pcm? {
+    fun sintetizar(texto: String, ritmo: Float, cancelado: () -> Boolean, expresividad: Float = 0f, variacionRitmo: Float = 0f): Pcm? {
         val ids = Fonemas.ids(Fonemas.fonemizar(texto), mapa)
         if (ids.size < 4) return null
         if (cancelado()) return null
@@ -32,7 +32,7 @@ class Neuronal private constructor(
             entradas["input"] = OnnxTensor.createTensor(env, LongBuffer.wrap(ids), longArrayOf(1L, ids.size.toLong()))
             entradas["input_lengths"] = OnnxTensor.createTensor(env, LongBuffer.wrap(longArrayOf(ids.size.toLong())), longArrayOf(1L))
             val escala = longitud / Math.max(0.3f, Math.min(3f, ritmo))
-            entradas["scales"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(ruido, escala, ruidoW)), longArrayOf(3L))
+            entradas["scales"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(if (expresividad > 0.05f) expresividad else ruido, escala, if (variacionRitmo > 0.05f) variacionRitmo else ruidoW)), longArrayOf(3L))
             if (sesion.inputNames.contains("sid")) {
                 entradas["sid"] = OnnxTensor.createTensor(env, LongBuffer.wrap(longArrayOf(0L)), longArrayOf(1L))
             }
@@ -97,6 +97,7 @@ class Neuronal private constructor(
                 val env = OrtEnvironment.getEnvironment()
                 val opciones = OrtSession.SessionOptions()
                 opciones.setIntraOpNumThreads(4)
+                opciones.setMemoryPatternOptimization(false)   // en ClonaVoz daba errores de Reshape al repetir frases
                 val sesion = env.createSession(onnx.absolutePath, opciones)
                 val n = Neuronal(env, sesion, mapa, fm, ruido.toFloat(), ruidoW.toFloat(), longitud.toFloat(), j.optInt("num_speakers", 1))
                 actual = n
