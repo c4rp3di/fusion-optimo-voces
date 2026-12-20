@@ -120,6 +120,7 @@ object Almacen {
         o.put("entorno", p.entorno); o.put("entornoInt", p.entornoInt.toDouble()); o.put("ecualizador", p.ecualizador)
         o.put("limpiaRuido", p.limpiaRuido.toDouble()); o.put("puerta", p.puerta.toDouble())
         o.put("siseo", p.siseo.toDouble()); o.put("igualar", p.igualar.toDouble())
+        o.put("expresividad", p.expresividad.toDouble()); o.put("variacionRitmo", p.variacionRitmo.toDouble())
         return o
     }
 
@@ -157,7 +158,9 @@ object Almacen {
             limpiaRuido = num(o, "limpiaRuido", d.limpiaRuido, 0f, 1f),
             puerta = num(o, "puerta", d.puerta, 0f, 1f),
             siseo = num(o, "siseo", d.siseo, 0f, 1f),
-            igualar = num(o, "igualar", d.igualar, 0f, 1f)
+            igualar = num(o, "igualar", d.igualar, 0f, 1f),
+            expresividad = num(o, "expresividad", d.expresividad, 0f, 1.5f),
+            variacionRitmo = num(o, "variacionRitmo", d.variacionRitmo, 0f, 2f)
         )
     }
 }
