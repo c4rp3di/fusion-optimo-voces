@@ -30,7 +30,7 @@ object Sintesis {
         var salio = false
         for (t in trozos) {
             if (cancelado()) return true
-            val pcm = (if (neuronal != null) neuronal.sintetizar(t, ritmo, cancelado)
+            val pcm = (if (neuronal != null) neuronal.sintetizar(t, ritmo, cancelado, p.expresividad, p.variacionRitmo)
                        else Motor.sintetizar(t, loc, p.vozBase, ritmo, tono, cancelado)) ?: continue
             fm = pcm.fm
             val listo = enc.agregar(Efectos.procesar(pcm.datos, pcm.fm, p))
