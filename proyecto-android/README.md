@@ -1,4 +1,4 @@
-# Optimo Voces 1.3.1
+# Optimo Voces 1.4.0
 
 Motor de texto a voz del sistema + estudio para crear voces. Paquete `com.optimo.voces`. Compila con Fusion (misma
 combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk 26; única dependencia: androidx.webkit).
@@ -21,7 +21,8 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
 - **Altavoz** (8 ecualizadores): reloj, móvil, auriculares, Bluetooth, cine en casa, coche, telefonía.
 - Pestaña Voces > «Plantillas con efectos y lugares»: 14 voces de ejemplo que se añaden con un toque.
 - **Limpieza** (`Limpieza.kt`, se aplica antes que nada): reducir ruido de fondo (resta espectral), puerta de ruido, suavizar «s» estridentes e igualar volumen entre frases. Plantilla «Voz limpia».
-- Clonación de voz (OpenVoice V2): aparcada.
+- **Naturalidad** (1.4.0, voces neuronales): «Expresividad del tono» (noise_scale) y «Variación del ritmo y las pausas» (noise_w) de Piper, por voz; 0 = el valor del modelo.
+- Clonación de voz: es la app aparte ClonaVoz.
 
 ## Motor neuronal (nuevo en 1.2.0)
 - Ejecuta modelos de Piper (`.onnx` + `.onnx.json`) con ONNX Runtime (solo arm64-v8a). Se importan desde la pestaña «Entrenar»
