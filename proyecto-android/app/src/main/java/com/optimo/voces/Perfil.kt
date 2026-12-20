@@ -55,12 +55,16 @@ class Perfil(
     var limpiaRuido: Float = 0f,    // 0..1  reducción de ruido de fondo
     var puerta: Float = 0f,         // 0..1  puerta de ruido (silencia los huecos)
     var siseo: Float = 0f,          // 0..1  suaviza las "s" estridentes
-    var igualar: Float = 0f         // 0..1  iguala el volumen entre frases
+    var igualar: Float = 0f,        // 0..1  iguala el volumen entre frases
+
+    // ---- Naturalidad de la voz neuronal (1.4.0) ----
+    var expresividad: Float = 0f,   // 0 = la del modelo; 0,3..1,2 = noise_scale de Piper (variación del tono)
+    var variacionRitmo: Float = 0f  // 0 = la del modelo; 0,3..1,5 = noise_w de Piper (variación de ritmo y pausas)
 ) {
     fun copia(): Perfil = Perfil(
         id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
         robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo,
-        afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador, limpiaRuido, puerta, siseo, igualar
+        afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador, limpiaRuido, puerta, siseo, igualar, expresividad, variacionRitmo
     )
 
     /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
