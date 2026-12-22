@@ -85,7 +85,7 @@ const J=(m,...a)=>{try{const r=V[m](...a);return typeof r==='string'&&(r[0]==='{
 
 // Catálogos (mismos ids que EfectosExtra.kt)
 const CAT={
- efecto:{t:'Efecto',op:[['telefono','Teléfono'],['g711mu','Línea digital (µ-law)'],['g711a','Línea digital (A-law)'],['radiotactica','Radio táctica'],['radiofm','Radio FM'],['cinta','Cinta de casete'],['flanger','Flanger'],['armonizador','Armonizador (acorde)'],['robotespectral','Robot espectral'],['glitch','Fallo digital']]},
+ efecto:{t:'Efecto',op:[['telefono','Teléfono'],['g711mu','Línea digital (µ-law)'],['g711a','Línea digital (A-law)'],['radiotactica','Radio táctica'],['radiofm','Radio FM'],['cinta','Cinta de casete'],['flanger','Flanger'],['armonizador','Armonizador (acorde)'],['robotespectral','Robot espectral'],['glitch','Fallo digital'],['autotune','Autotune (notas de la escala)'],['melodia','Melodía cantarina'],['susurro','Susurro']]},
  entorno:{t:'Lugar',op:[['sala','Habitación'],['salon','Salón'],['bano','Baño'],['escenario','Escenario'],['auditorio','Sala de conciertos'],['hangar','Hangar'],['catedral','Catedral'],['estadio','Estadio'],['mazmorra','Mazmorra'],['tunel','Túnel'],['cueva','Cueva'],['alcantarilla','Alcantarilla'],['callejon','Callejón'],['bosque','Bosque'],['canon','Cañón'],['piscina','Piscina'],['bajoagua','Bajo el agua'],['aguaprofunda','Aguas profundas'],['apagada','Tras una pared'],['interior','Voz interior'],['reverb','Reverberación'],['eco','Eco'],['dobleeco','Doble eco']]},
  ecualizador:{t:'Altavoz',op:[['reloj','Reloj / pulsera'],['movil','Altavoz de móvil'],['auriculares','Auriculares'],['bt-peq','Altavoz bluetooth pequeño'],['bt-med','Altavoz bluetooth mediano'],['cine-casa','Equipo de música'],['coche','Coche'],['telefonia','Línea telefónica']]}
 };
@@ -97,7 +97,7 @@ const PLANTILLAS=[
  {nombre:'Voz interior',entorno:'interior',entornoInt:.8},{nombre:'Tras la pared',entorno:'apagada',entornoInt:.9},
  {nombre:'Eco de cañón',entorno:'canon',entornoInt:.6},{nombre:'Cueva profunda',entorno:'cueva',entornoInt:.6,afinacion:-3},
  {nombre:'Coro de acorde',efecto:'armonizador',efectoInt:.8},{nombre:'Robot espectral',efecto:'robotespectral',efectoInt:.85},
- {nombre:'Voz limpia',limpiaRuido:.5,puerta:.3,siseo:.4,igualar:.5,pasoAlto:70},{nombre:'Fallo digital',efecto:'glitch',efectoInt:.7},{nombre:'Altavoz de móvil',ecualizador:'movil'}
+ {nombre:'Cantarín (autotune)',efecto:'autotune',efectoInt:1},{nombre:'Karaoke (melodía)',efecto:'melodia',efectoInt:1,reverbMezcla:.2},{nombre:'Susurro',efecto:'susurro',efectoInt:1,igualar:.5},{nombre:'Voz grave',afinacion:-4,tamano:-1.5,igualar:.3},{nombre:'Locutor',afinacion:-1,igualar:.7,siseo:.35,limpiaRuido:.3,pasoAlto:70},{nombre:'Radio antigua',efecto:'cinta',efectoInt:.6,ecualizador:'telefonia'},{nombre:'Voz limpia',limpiaRuido:.5,puerta:.3,siseo:.4,igualar:.5,pasoAlto:70},{nombre:'Fallo digital',efecto:'glitch',efectoInt:.7},{nombre:'Altavoz de móvil',ecualizador:'movil'}
 ];
 
 // Todos los ajustes de una voz: clave, texto, rango, paso, neutro, formato
