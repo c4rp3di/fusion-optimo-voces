@@ -66,13 +66,25 @@ class Perfil(
     var cantoMelodia: String = "arpegio",  // id de Canto.MELODIAS
     var cantoAplanar: Float = 0.6f,        // 0..1  0 = conserva la entonación natural, 1 = monótona sobre la nota
     var cantoTranspon: Float = 0f,         // -12..12 semitonos que se suben/bajan las notas objetivo
-    var cantoNotaMs: Float = 200f          // 80..600 ms que dura cada nota de la melodía
+    var cantoNotaMs: Float = 200f,         // 80..600 ms que dura cada nota de la melodía
+
+    // ---- Modo canto (1.6.0): efecto «cantar» ----
+    var cantoPartitura: String = "",       // "60:1 62:0.5 ..." (nota MIDI : pulsos); vacío = una melodía por defecto
+    var cantoBpm: Float = 100f,            // 30..240 pulsos por minuto
+    var cantoCorreccionMs: Float = 40f,    // 0..400 ms que tarda en llegar a cada nota (0 = autotune duro)
+    var cantoVibrato: Float = 30f,         // 0..150 cents de profundidad
+    var cantoVibratoHz: Float = 5.5f,      // 2..9 oscilaciones por segundo
+    var cantoVibratoRetrasoMs: Float = 250f, // 0..1500 ms hasta que empieza el vibrato en cada nota
+    var cantoRepetir: Boolean = true,      // repetir la melodía si hay más sílabas que notas
+    var cantoRitmo: Float = 1f,            // 0..1 cuánto se ajusta la duración de las sílabas a la partitura
+    var cantoSilabas: Float = 0.5f         // 0..1 sensibilidad para separar sílabas
 ) {
     fun copia(): Perfil = Perfil(
         id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
         robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo,
         afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador, limpiaRuido, puerta, siseo, igualar, expresividad, variacionRitmo,
-        cantoEscala, cantoMelodia, cantoAplanar, cantoTranspon, cantoNotaMs
+        cantoEscala, cantoMelodia, cantoAplanar, cantoTranspon, cantoNotaMs,
+        cantoPartitura, cantoBpm, cantoCorreccionMs, cantoVibrato, cantoVibratoHz, cantoVibratoRetrasoMs, cantoRepetir, cantoRitmo, cantoSilabas
     )
 
     /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
