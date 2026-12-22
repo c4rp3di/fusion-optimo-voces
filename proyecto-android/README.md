@@ -1,4 +1,4 @@
-# Optimo Voces 1.5.1
+# Optimo Voces 1.6.0
 
 Motor de texto a voz del sistema + estudio para crear voces. Paquete `com.optimo.voces`. Compila con Fusion (misma
 combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk 26; única dependencia: androidx.webkit).
@@ -25,6 +25,7 @@ Cada control del editor lleva una descripción corta de qué hace (`DESC` en `in
 - Pestaña Voces > «Plantillas con efectos y lugares»: 14 voces de ejemplo que se añaden con un toque.
 - **Limpieza** (`Limpieza.kt`, se aplica antes que nada): reducir ruido de fondo (resta espectral), puerta de ruido, suavizar «s» estridentes e igualar volumen entre frases. Plantilla «Voz limpia».
 - **Canto** (1.5.0, `Canto.kt`): efectos *Autotune* (lleva el tono a las notas de una escala), *Melodía cantarina* (la voz «canta» una melodía que cambia de nota en cada sílaba; PSOLA, no cambia la duración) y *Susurro*. Ajustes (1.5.1): escala (6), melodía (5), «aplanar la entonación», subir/bajar notas y duración de cada nota. Plantillas de estilo: Cantarín, Karaoke, Susurro, Voz grave, Locutor, Radio antigua.
+- **Modo canto** (1.6.0, efecto «Modo canto (partitura)»): una nota por sílaba (detectada en el audio), vocales alargadas al ritmo de la partitura, corrección de tono con deslizamiento, vibrato con retraso, tempo y repetición. La partitura se arma tocando notas (Do..Si, octava, duración en pulsos) o cargando una melodía hecha (Cumpleaños feliz, Hermano Jacques, Oda a la alegría, escala, arpegio). La melodía se lleva sola a la octava de la voz. Se procesa por frase.
 - **Naturalidad** (1.4.0, voces neuronales): «Expresividad del tono» (noise_scale) y «Variación del ritmo y las pausas» (noise_w) de Piper, por voz; 0 = el valor del modelo.
 - Clonación de voz: es la app aparte ClonaVoz.
 
