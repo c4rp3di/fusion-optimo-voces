@@ -1,0 +1,186 @@
+package com.optimo.voces
+
+import java.util.Random
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.floor
+import kotlin.math.ln
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+import kotlin.math.roundToInt
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+/**
+ * Efectos «cantarines» (1.5.0), lógica pura escrita desde cero:
+ *  - [afinar] con modo 0 (autotune): lleva el tono de la voz a las notas de una escala.
+ *  - [afinar] con modo 1 (melodía): la voz «canta» una melodía que se repite (cambia de nota en cada sílaba).
+ *  - [susurro]: conserva el timbre pero sustituye la voz por soplo (fases aleatorias).
+ * El cambio de tono es PSOLA en el dominio del tiempo: no cambia la duración ni la velocidad.
+ */
+object Canto {
+
+    private const val HOP_MS = 10
+
+    /** Tono fundamental (Hz) cada 10 ms; 0 = sin voz. */
+    fun contorno(x: FloatArray, fm: Int): FloatArray {
+        val d = max(1, fm / 8000)                       // se analiza a ~8 kHz: más rápido y suficiente
+        val fd = fm / d
+        val xd = FloatArray(x.size / d) { i -> var s = 0f; for (j in 0 until d) s += x[i * d + j]; s / d }
+        val hop = fd * HOP_MS / 1000
+        val nT = x.size / (fm * HOP_MS / 1000)
+        val f0 = FloatArray(nT)
+        if (xd.size < 400 || nT == 0) return f0
+        val ventana = (0.040 * fd).toInt()
+        val minLag = fd / 400; val maxLag = fd / 70
+        var rmsG = 0.0; for (v in xd) rmsG += v.toDouble() * v; rmsG = sqrt(rmsG / xd.size)
+        val r = DoubleArray(maxLag + 2)
+        for (t in 0 until nT) {
+            val centro = t * hop + hop / 2
+            val ini = max(0, centro - ventana / 2)
+            val fin = min(xd.size - maxLag - 1, ini + ventana)
+            if (fin - ini < ventana / 2) continue
+            var e0 = 0.0
+            for (i in ini until fin) e0 += xd[i].toDouble() * xd[i]
+            if (sqrt(e0 / (fin - ini)) < 0.12 * rmsG) continue
+            var mejor = 0.0
+            for (l in minLag..maxLag) {
+                var s = 0.0; var e1 = 0.0
+                for (i in ini until fin) { s += xd[i].toDouble() * xd[i + l]; e1 += xd[i + l].toDouble() * xd[i + l] }
+                r[l] = s / sqrt(e0 * e1 + 1e-12)
+                if (r[l] > mejor) mejor = r[l]
+            }
+            if (mejor < 0.55) continue
+            // el lag más corto que sea máximo local y casi tan bueno como el mejor (evita dobles de octava)
+            var lag = -1
+            for (l in minLag + 1 until maxLag) if (r[l] >= 0.9 * mejor && r[l] >= r[l - 1] && r[l] >= r[l + 1]) { lag = l; break }
+            if (lag < 0) continue
+            // interpolación parabólica
+            val a = r[lag - 1]; val b = r[lag]; val c = r[lag + 1]
+            val den = a - 2 * b + c
+            val delta = if (abs(den) > 1e-9) 0.5 * (a - c) / den else 0.0
+            f0[t] = (fd / (lag + delta)).toFloat()
+        }
+        // mediana de 5 tramas (solo entre tramas con voz); quita saltos de octava sueltos
+        val s = f0.copyOf()
+        for (t in 2 until nT - 2) {
+            if (f0[t] == 0f) continue
+            val v = (t - 2..t + 2).map { f0[it] }.filter { it > 0f }.sorted()
+            s[t] = v[v.size / 2]
+        }
+        return s
+    }
+
+    private fun aMidi(f: Float) = 69.0 + 12.0 * ln(f / 440.0) / ln(2.0)
+    private fun aHz(m: Double) = (440.0 * 2.0.pow((m - 69.0) / 12.0)).toFloat()
+
+    private val ESCALA = intArrayOf(0, 2, 4, 5, 7, 9, 11)
+    private val MELODIA = intArrayOf(0, 2, 4, 7, 4, 2, 5, 4, 2, 0, -1, 0)
+
+    /** Tono objetivo por trama (0 = no tocar). [modo] 0 = autotune a escala mayor, 1 = melodía. [a] = fuerza 0..1. */
+    fun objetivos(f0: FloatArray, modo: Int, a: Float): FloatArray {
+        val voz = f0.filter { it > 0f }.map { aMidi(it) }.sorted()
+        val out = FloatArray(f0.size)
+        if (voz.size < 5) return out
+        val tonica = voz[voz.size / 2].roundToInt()
+        var idx = -1; var contador = 0; var previa = false
+        for (t in f0.indices) {
+            val f = f0[t]
+            if (f <= 0f) { previa = false; continue }
+            val m = aMidi(f)
+            val destino: Double
+            if (modo == 0) {
+                val rel = m - tonica
+                val oct = floor(rel / 12.0)
+                val r = rel - 12 * oct
+                var mejor = 0.0; var dMin = 99.0
+                for (n in ESCALA + intArrayOf(12)) { val d = abs(r - n); if (d < dMin) { dMin = d; mejor = n.toDouble() } }
+                destino = tonica + 12 * oct + mejor
+            } else {
+                if (!previa) { idx++; contador = 0 } else { contador++; if (contador % 28 == 0) idx++ }
+                destino = (tonica + MELODIA[idx.coerceAtLeast(0) % MELODIA.size]).toDouble()
+            }
+            previa = true
+            val fin = m + a * (destino - m)
+            out[t] = aHz(fin)
+        }
+        return out
+    }
+
+    /** PSOLA: cambia el tono trama a trama sin tocar la duración. */
+    fun psola(x: FloatArray, fm: Int, f0: FloatArray, obj: FloatArray): FloatArray {
+        val hop = fm * HOP_MS / 1000
+        val nT = f0.size
+        if (nT == 0 || x.size < hop * 4) return x
+        fun idx(pos: Int) = min(nT - 1, max(0, pos / hop))
+        fun periodo(pos: Int): Int { val f = f0[idx(pos)]; return if (f > 0f) (fm / f).roundToInt() else hop }
+        // marcas de análisis: siguen los picos del tono
+        val marcas = ArrayList<Int>()
+        var pos = 0
+        while (pos < x.size) {
+            marcas.add(pos)
+            val t = periodo(pos)
+            var sig = pos + t
+            if (f0[idx(pos)] > 0f && sig < x.size) {
+                val lo = max(pos + t / 2, sig - t / 4); val hi = min(x.size - 1, sig + t / 4)
+                var mejor = sig; var vm = -1e9f
+                for (i in lo..hi) if (x[i] > vm) { vm = x[i]; mejor = i }
+                sig = mejor
+            }
+            pos = max(pos + 1, sig)
+        }
+        val y = FloatArray(x.size); val w = FloatArray(x.size)
+        var ts = marcas[0]
+        var k = 0
+        while (ts < x.size) {
+            while (k + 1 < marcas.size && abs(marcas[k + 1] - ts) <= abs(marcas[k] - ts)) k++
+            val m = marcas[k]
+            val t = max(8, periodo(m))
+            val i = idx(ts)
+            val razon = if (f0[i] > 0f && obj[i] > 0f) (obj[i] / f0[i]).toDouble().coerceIn(0.5, 2.0) else 1.0
+            for (j in -t until t) {
+                val src = m + j; val dst = ts + j
+                if (src < 0 || src >= x.size || dst < 0 || dst >= x.size) continue
+                val v = (0.5 + 0.5 * cos(PI * j / t)).toFloat()
+                y[dst] += x[src] * v; w[dst] += v
+            }
+            ts += max(8, (t / razon).roundToInt())
+        }
+        for (i in y.indices) y[i] = if (w[i] > 0.2f) y[i] / w[i] else x[i]
+        return y
+    }
+
+    fun afinar(x: FloatArray, fm: Int, modo: Int, a: Float): FloatArray {
+        if (x.size < fm / 5) return x
+        val f0 = contorno(x, fm)
+        val obj = objetivos(f0, modo, a.coerceIn(0f, 1f))
+        return psola(x, fm, f0, obj)
+    }
+
+    /** Voz susurrada: misma envolvente espectral, fase aleatoria. */
+    fun susurro(x: FloatArray, fm: Int, a: Float): FloatArray {
+        val n = 512; val salto = n / 4
+        if (x.size < n) return x
+        val r = Random(x.size * 31L + 7L)
+        val win = DoubleArray(n) { 0.5 - 0.5 * cos(2 * PI * it / n) }
+        val acum = DoubleArray(x.size + 2 * n); val pesos = DoubleArray(x.size + 2 * n)
+        val re = DoubleArray(n); val im = DoubleArray(n)
+        var pos = -n / 2
+        while (pos < x.size) {
+            for (j in 0 until n) { val i = pos + j; re[j] = if (i in x.indices) x[i] * win[j] else 0.0; im[j] = 0.0 }
+            EfectosExtra.fft(re, im, false)
+            for (b in 1 until n / 2) {
+                val m = sqrt(re[b] * re[b] + im[b] * im[b]); val f = r.nextDouble() * 2 * PI
+                re[b] = m * cos(f); im[b] = m * sin(f); re[n - b] = re[b]; im[n - b] = -im[b]
+            }
+            re[0] = abs(re[0]); im[0] = 0.0; re[n / 2] = abs(re[n / 2]); im[n / 2] = 0.0
+            EfectosExtra.fft(re, im, true)
+            for (j in 0 until n) { val i = pos + j; if (i in x.indices) { acum[i] += re[j] * win[j]; pesos[i] += win[j] * win[j] } }
+            pos += salto
+        }
+        val w = FloatArray(x.size) { i -> if (pesos[i] > 1e-6) (acum[i] / pesos[i]).toFloat() else 0f }
+        return EfectosExtra.mezclaPotencia(x, w, a)
+    }
+}
