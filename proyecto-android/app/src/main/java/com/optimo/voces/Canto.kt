@@ -4,6 +4,7 @@ import java.util.Random
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.ln
 import kotlin.math.max
@@ -145,14 +146,12 @@ object Canto {
         return out
     }
 
-    /** PSOLA: cambia el tono trama a trama sin tocar la duración. */
-    fun psola(x: FloatArray, fm: Int, f0: FloatArray, obj: FloatArray): FloatArray {
+    /** Marcas de análisis PSOLA: una por periodo en las zonas con voz (siguen los picos), cada 10 ms en el resto. */
+    fun marcasAnalisis(x: FloatArray, fm: Int, f0: FloatArray): ArrayList<Int> {
         val hop = fm * HOP_MS / 1000
         val nT = f0.size
-        if (nT == 0 || x.size < hop * 4) return x
         fun idx(pos: Int) = min(nT - 1, max(0, pos / hop))
         fun periodo(pos: Int): Int { val f = f0[idx(pos)]; return if (f > 0f) (fm / f).roundToInt() else hop }
-        // marcas de análisis: siguen los picos del tono
         val marcas = ArrayList<Int>()
         var pos = 0
         while (pos < x.size) {
@@ -167,6 +166,17 @@ object Canto {
             }
             pos = max(pos + 1, sig)
         }
+        return marcas
+    }
+
+    /** PSOLA: cambia el tono trama a trama sin tocar la duración. */
+    fun psola(x: FloatArray, fm: Int, f0: FloatArray, obj: FloatArray): FloatArray {
+        val hop = fm * HOP_MS / 1000
+        val nT = f0.size
+        if (nT == 0 || x.size < hop * 4) return x
+        fun idx(pos: Int) = min(nT - 1, max(0, pos / hop))
+        fun periodo(pos: Int): Int { val f = f0[idx(pos)]; return if (f > 0f) (fm / f).roundToInt() else hop }
+        val marcas = marcasAnalisis(x, fm, f0)
         val y = FloatArray(x.size); val w = FloatArray(x.size)
         var ts = marcas[0]
         var k = 0
@@ -218,5 +228,162 @@ object Canto {
         }
         val w = FloatArray(x.size) { i -> if (pesos[i] > 1e-6) (acum[i] / pesos[i]).toFloat() else 0f }
         return EfectosExtra.mezclaPotencia(x, w, a)
+    }
+
+    // ====================================================================== MODO CANTO (1.6.0)
+
+    /** Partitura y ajustes del modo canto. Las notas son números MIDI (60 = Do central) y las duraciones, en pulsos. */
+    class Cancion(
+        val notas: IntArray = intArrayOf(60, 64, 67, 72), val pulsos: FloatArray = floatArrayOf(1f, 1f, 1f, 1f),
+        val bpm: Float = 100f, val correccionMs: Float = 40f, val vibratoCents: Float = 30f, val vibratoHz: Float = 5.5f,
+        val vibratoRetrasoMs: Float = 250f, val transpon: Float = 0f, val repetir: Boolean = true,
+        val ritmo: Float = 1f, val silabas: Float = 0.5f, val fuerza: Float = 1f
+    )
+
+    /** "60:1 62:0.5 64:2" -> notas y pulsos. Lo que no se entiende se ignora; máximo 256 notas. */
+    fun parsearPartitura(s: String): Pair<IntArray, FloatArray> {
+        val n = ArrayList<Int>(); val d = ArrayList<Float>()
+        for (t in s.trim().split(Regex("\\s+"))) {
+            val p = t.split(":")
+            if (p.size != 2) continue
+            val m = p[0].toIntOrNull() ?: continue
+            val b = p[1].toFloatOrNull() ?: continue
+            if (m !in 24..108 || b < 0.125f || b > 16f) continue
+            n.add(m); d.add(b)
+            if (n.size >= 256) break
+        }
+        return Pair(n.toIntArray(), d.toFloatArray())
+    }
+
+    fun cancion(
+        partitura: String, bpm: Float, correccionMs: Float, vibratoCents: Float, vibratoHz: Float, vibratoRetrasoMs: Float,
+        transpon: Float, repetir: Boolean, ritmo: Float, silabas: Float, fuerza: Float
+    ): Cancion {
+        val (n, d) = parsearPartitura(partitura)
+        val base = Cancion()
+        return Cancion(
+            if (n.isEmpty()) base.notas else n, if (n.isEmpty()) base.pulsos else d,
+            bpm.coerceIn(30f, 240f), correccionMs.coerceIn(0f, 400f), vibratoCents.coerceIn(0f, 150f), vibratoHz.coerceIn(2f, 9f),
+            vibratoRetrasoMs.coerceIn(0f, 1500f), transpon.coerceIn(-12f, 12f), repetir, ritmo.coerceIn(0f, 1f),
+            silabas.coerceIn(0f, 1f), fuerza.coerceIn(0f, 1f)
+        )
+    }
+
+    /** Núcleos silábicos: tramos con voz, partidos por caídas de energía. Devuelve pares (primera trama, trama final exclusiva). */
+    fun nucleos(x: FloatArray, fm: Int, f0: FloatArray, sensibilidad: Float): List<IntArray> {
+        val hop = fm * HOP_MS / 1000
+        val nT = f0.size
+        val en = FloatArray(nT) { t -> var s = 0.0; for (i in t * hop until min(x.size, (t + 1) * hop)) s += x[i].toDouble() * x[i]; sqrt(s / hop).toFloat() }
+        val voz = BooleanArray(nT) { f0[it] > 0f }
+        // se rellenan huecos de hasta 3 tramas dentro de un mismo tramo con voz
+        var t = 0
+        while (t < nT) {
+            if (!voz[t]) {
+                var e = t; while (e < nT && !voz[e]) e++
+                if (t > 0 && e < nT && e - t <= 3) for (i in t until e) voz[i] = true
+                t = e
+            } else t++
+        }
+        val ratio = 0.30f + 0.45f * sensibilidad
+        val res = ArrayList<IntArray>()
+        t = 0
+        while (t < nT) {
+            if (!voz[t]) { t++; continue }
+            var fin = t; while (fin < nT && voz[fin]) fin++
+            if (fin - t >= 4) {
+                var ini = t; var pico = en[t]; var valle = Float.MAX_VALUE; var iv = -1
+                for (i in t until fin) {
+                    val v = en[i]
+                    if (v > pico) { pico = v; valle = Float.MAX_VALUE; iv = -1 }
+                    if (v < valle && v < ratio * pico) { valle = v; iv = i }
+                    // la energía vuelve a subir tras un valle claro: ahí empieza otra sílaba
+                    if (iv >= 0 && v > valle * 1.8f && iv - ini >= 6 && fin - iv >= 6) {
+                        res.add(intArrayOf(ini, iv)); ini = iv; pico = v; valle = Float.MAX_VALUE; iv = -1
+                    }
+                }
+                res.add(intArrayOf(ini, fin))
+            }
+            t = fin
+        }
+        return res
+    }
+
+    private fun mediaMidi(f0: FloatArray): Double {
+        val v = f0.filter { it > 0f }.map { aMidi(it) }.sorted()
+        return if (v.isEmpty()) 57.0 else v[v.size / 2]
+    }
+
+    /** Hace que la voz hable «cantando» la partitura: una nota por sílaba, vocales alargadas al ritmo de la partitura. */
+    fun cantar(x: FloatArray, fm: Int, c: Cancion): FloatArray {
+        if (x.size < fm / 5) return x
+        val f0 = contorno(x, fm)
+        val hop = fm * HOP_MS / 1000
+        val nT = f0.size
+        val nuc = nucleos(x, fm, f0, c.silabas)
+        if (nuc.isEmpty() || nT < 8) return x
+        fun idx(pos: Int) = min(nT - 1, max(0, pos / hop))
+        // la melodía se lleva a la octava de la voz (si no, un tono muy lejano suena fatal con PSOLA)
+        val media = c.notas.average()
+        val desplazOct = 12.0 * ((mediaMidi(f0) - media) / 12.0).roundToInt()
+        val delta = desplazOct + c.transpon
+
+        // --- tramos de la línea de tiempo: (inicio entrada, largo entrada, inicio salida, largo salida, nota o -1)
+        val eIn = ArrayList<Int>(); val lIn = ArrayList<Int>(); val eOut = ArrayList<Int>(); val lOut = ArrayList<Int>(); val nota = ArrayList<Int>()
+        var cursorIn = 0; var cursorOut = 0; var k = 0
+        for (nu in nuc) {
+            val s0 = nu[0] * hop; val s1 = min(x.size, nu[1] * hop)
+            if (s0 > cursorIn) { eIn.add(cursorIn); lIn.add(s0 - cursorIn); eOut.add(cursorOut); lOut.add(s0 - cursorIn); nota.add(-1); cursorOut += s0 - cursorIn }
+            val largo = s1 - s0
+            val tiene = c.repetir || k < c.notas.size
+            val idxNota = if (c.repetir) k % c.notas.size else min(k, c.notas.size - 1)
+            val destino = if (tiene) (c.pulsos[idxNota] * 60.0 / c.bpm * fm).toInt() else largo
+            val salida = if (tiene) max((largo * 0.5).toInt(), (largo + (destino - largo) * c.ritmo).roundToInt()) else largo
+            eIn.add(s0); lIn.add(largo); eOut.add(cursorOut); lOut.add(salida); nota.add(if (tiene) c.notas[idxNota] else -1)
+            cursorOut += salida; cursorIn = s1; k++
+        }
+        if (cursorIn < x.size) { eIn.add(cursorIn); lIn.add(x.size - cursorIn); eOut.add(cursorOut); lOut.add(x.size - cursorIn); nota.add(-1); cursorOut += x.size - cursorIn }
+
+        val marcas = marcasAnalisis(x, fm, f0)
+        val y = FloatArray(cursorOut + 4 * fm / 100); val w = FloatArray(y.size)
+        var km = 0
+        var prevMidi = Double.NaN
+        val tau = max(1e-4, c.correccionMs / 1000.0 / 3.0)
+        for (s in eIn.indices) {
+            val o0 = eOut[s]; val oL = lOut[s]
+            var ts = o0
+            while (ts < o0 + oL) {
+                val local = (ts - o0).toDouble() / oL
+                val tIn = (eIn[s] + local * lIn[s]).toInt().coerceIn(0, x.size - 1)
+                while (km + 1 < marcas.size && abs(marcas[km + 1] - tIn) <= abs(marcas[km] - tIn)) km++
+                val m = marcas[km]
+                val fa = f0[idx(m)]
+                val tA = max(8, if (fa > 0f) (fm / fa).roundToInt() else hop)
+                var razon = 1.0
+                if (nota[s] >= 0 && f0[idx(tIn)] > 0f) {
+                    val objetivo = nota[s] + delta
+                    val tSeg = (ts - o0).toDouble() / fm
+                    if (prevMidi.isNaN()) prevMidi = objetivo
+                    var midi = objetivo + (prevMidi - objetivo) * exp(-tSeg / tau)
+                    if (c.vibratoCents > 0f) {
+                        val tv = tSeg - c.vibratoRetrasoMs / 1000.0
+                        if (tv > 0) midi += c.vibratoCents / 100.0 * min(1.0, tv / 0.15) * sin(2 * PI * c.vibratoHz * tv)
+                    }
+                    val fIn = f0[idx(tIn)].toDouble()
+                    val fObj = 440.0 * 2.0.pow((midi - 69.0) / 12.0)
+                    razon = (fIn * (fObj / fIn).pow(c.fuerza.toDouble()) / fIn).coerceIn(0.35, 2.8)
+                }
+                for (j in -tA until tA) {
+                    val src = m + j; val dst = ts + j
+                    if (src < 0 || src >= x.size || dst < 0 || dst >= y.size) continue
+                    val v = (0.5 + 0.5 * cos(PI * j / tA)).toFloat()
+                    y[dst] += x[src] * v; w[dst] += v
+                }
+                ts += max(8, (tA / razon).roundToInt())
+            }
+            if (nota[s] >= 0) prevMidi = nota[s] + delta
+        }
+        val sal = FloatArray(cursorOut)
+        for (i in sal.indices) sal[i] = if (w[i] > 0.2f) y[i] / w[i] else 0f
+        return sal
     }
 }
