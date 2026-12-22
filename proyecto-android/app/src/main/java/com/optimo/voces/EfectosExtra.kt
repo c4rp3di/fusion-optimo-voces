@@ -249,7 +249,7 @@ object EfectosExtra {
     // ---------------------------------------------------------------- efectos de carácter
 
     /** Aplica el efecto [id] con intensidad [a] (0..1). Mantiene la longitud del audio. */
-    fun efecto(x: FloatArray, fm: Int, id: String, a: Float): FloatArray {
+    fun efecto(x: FloatArray, fm: Int, id: String, a: Float, canto: Canto.Opciones = Canto.Opciones()): FloatArray {
         val k = a.coerceIn(0f, 1f)
         if (k < 0.01f || x.isEmpty()) return x
         val y = when (id) {
@@ -263,8 +263,8 @@ object EfectosExtra {
             "armonizador" -> armonizador(x, fm, k)
             "robotespectral" -> robotEspectral(x, fm, k)
             "glitch" -> glitch(x, fm, k)
-            "autotune" -> Canto.afinar(x, fm, 0, k)
-            "melodia" -> Canto.afinar(x, fm, 1, k)
+            "autotune" -> Canto.afinar(x, fm, 0, k, canto)
+            "melodia" -> Canto.afinar(x, fm, 1, k, canto)
             "susurro" -> Canto.susurro(x, fm, k)
             else -> x
         }
