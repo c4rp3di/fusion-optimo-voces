@@ -77,14 +77,15 @@ class Perfil(
     var cantoVibratoRetrasoMs: Float = 250f, // 0..1500 ms hasta que empieza el vibrato en cada nota
     var cantoRepetir: Boolean = true,      // repetir la melodía si hay más sílabas que notas
     var cantoRitmo: Float = 1f,            // 0..1 cuánto se ajusta la duración de las sílabas a la partitura
-    var cantoSilabas: Float = 0.5f         // 0..1 sensibilidad para separar sílabas
+    var cantoSilabas: Float = 0.5f,        // 0..1 sensibilidad para separar sílabas
+    var cantoHumanizar: Float = 0.5f       // 0..1 variaciones naturales del tono (Autotune, Melodía y Modo canto)
 ) {
     fun copia(): Perfil = Perfil(
         id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
         robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo,
         afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador, limpiaRuido, puerta, siseo, igualar, expresividad, variacionRitmo,
         cantoEscala, cantoMelodia, cantoAplanar, cantoTranspon, cantoNotaMs,
-        cantoPartitura, cantoBpm, cantoCorreccionMs, cantoVibrato, cantoVibratoHz, cantoVibratoRetrasoMs, cantoRepetir, cantoRitmo, cantoSilabas
+        cantoPartitura, cantoBpm, cantoCorreccionMs, cantoVibrato, cantoVibratoHz, cantoVibratoRetrasoMs, cantoRepetir, cantoRitmo, cantoSilabas, cantoHumanizar
     )
 
     /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
