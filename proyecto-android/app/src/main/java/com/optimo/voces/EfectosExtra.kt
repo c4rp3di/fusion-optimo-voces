@@ -34,7 +34,8 @@ object EfectosExtra {
         Item("telefono", "Teléfono"), Item("g711mu", "Línea digital (µ-law)"), Item("g711a", "Línea digital (A-law)"),
         Item("radiotactica", "Radio táctica"), Item("radiofm", "Radio FM"), Item("cinta", "Cinta de casete"),
         Item("flanger", "Flanger"), Item("armonizador", "Armonizador (acorde)"), Item("robotespectral", "Robot espectral"),
-        Item("glitch", "Fallo digital")
+        Item("glitch", "Fallo digital"), Item("autotune", "Autotune (notas de la escala)"),
+        Item("melodia", "Melodía cantarina"), Item("susurro", "Susurro")
     )
 
     val ENTORNOS = listOf(
@@ -262,6 +263,9 @@ object EfectosExtra {
             "armonizador" -> armonizador(x, fm, k)
             "robotespectral" -> robotEspectral(x, fm, k)
             "glitch" -> glitch(x, fm, k)
+            "autotune" -> Canto.afinar(x, fm, 0, k)
+            "melodia" -> Canto.afinar(x, fm, 1, k)
+            "susurro" -> Canto.susurro(x, fm, k)
             else -> x
         }
         return ajustarLongitud(y, x.size)
