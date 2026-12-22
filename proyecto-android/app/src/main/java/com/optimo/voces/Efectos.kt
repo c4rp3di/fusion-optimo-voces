@@ -31,6 +31,9 @@ object Efectos {
         if (Limpieza.hay(p)) x = Limpieza.aplicar(x, fm, p)
         if (abs(p.tamano) > 0.01f) x = remuestrear(x, fm, razon(p))
         if (abs(p.afinacion) > 0.05f) x = EfectosExtra.cambiarTono(x, fm, p.afinacion)
+        if (p.efecto == "cantar" && p.efectoInt > 0.01f)       // el modo canto alarga las vocales: se hace antes de medir el cuerpo
+            x = Canto.cantar(x, fm, Canto.cancion(p.cantoPartitura, p.cantoBpm, p.cantoCorreccionMs, p.cantoVibrato, p.cantoVibratoHz,
+                p.cantoVibratoRetrasoMs, p.cantoTranspon, p.cantoRepetir, p.cantoRitmo, p.cantoSilabas, p.efectoInt))
         val cuerpo = x.size
 
         if (p.pasoAlto > 20f) {
@@ -45,7 +48,7 @@ object Efectos {
         if (p.robot > 0.01f) x = robot(x, fm, p.robotHz, p.robot)
         if (p.distorsion > 0.01f) x = distorsion(x, p.distorsion)
         if (p.coro > 0.01f) x = coro(x, fm, p.coro)
-        if (p.efecto.isNotEmpty() && p.efectoInt > 0.01f) x = EfectosExtra.efecto(x, fm, p.efecto, p.efectoInt, Canto.opciones(p.cantoEscala, p.cantoMelodia, p.cantoAplanar, p.cantoTranspon, p.cantoNotaMs))
+        if (p.efecto.isNotEmpty() && p.efecto != "cantar" && p.efectoInt > 0.01f) x = EfectosExtra.efecto(x, fm, p.efecto, p.efectoInt, Canto.opciones(p.cantoEscala, p.cantoMelodia, p.cantoAplanar, p.cantoTranspon, p.cantoNotaMs))
         if (p.ecoMezcla > 0.01f && p.ecoRep > 0.01f) x = eco(x, fm, p.ecoMs, p.ecoRep, p.ecoMezcla)
         if (p.reverbMezcla > 0.01f) x = reverb(x, fm, p.reverbSala, p.reverbAmort, p.reverbMezcla)
         if (p.entorno.isNotEmpty() && p.entornoInt > 0.01f) x = EfectosExtra.entorno(x, fm, p.entorno, p.entornoInt)
