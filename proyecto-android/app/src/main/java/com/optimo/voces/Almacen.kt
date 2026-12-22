@@ -124,7 +124,7 @@ object Almacen {
         o.put("cantoEscala", p.cantoEscala); o.put("cantoMelodia", p.cantoMelodia)
         o.put("cantoPartitura", p.cantoPartitura); o.put("cantoBpm", p.cantoBpm.toDouble()); o.put("cantoCorreccionMs", p.cantoCorreccionMs.toDouble())
         o.put("cantoVibrato", p.cantoVibrato.toDouble()); o.put("cantoVibratoHz", p.cantoVibratoHz.toDouble()); o.put("cantoVibratoRetrasoMs", p.cantoVibratoRetrasoMs.toDouble())
-        o.put("cantoRepetir", p.cantoRepetir); o.put("cantoRitmo", p.cantoRitmo.toDouble()); o.put("cantoSilabas", p.cantoSilabas.toDouble())
+        o.put("cantoRepetir", p.cantoRepetir); o.put("cantoRitmo", p.cantoRitmo.toDouble()); o.put("cantoSilabas", p.cantoSilabas.toDouble()); o.put("cantoHumanizar", p.cantoHumanizar.toDouble())
         o.put("cantoAplanar", p.cantoAplanar.toDouble()); o.put("cantoTranspon", p.cantoTranspon.toDouble()); o.put("cantoNotaMs", p.cantoNotaMs.toDouble())
         return o
     }
@@ -179,7 +179,8 @@ object Almacen {
             cantoVibratoRetrasoMs = num(o, "cantoVibratoRetrasoMs", d.cantoVibratoRetrasoMs, 0f, 1500f),
             cantoRepetir = o.optBoolean("cantoRepetir", d.cantoRepetir),
             cantoRitmo = num(o, "cantoRitmo", d.cantoRitmo, 0f, 1f),
-            cantoSilabas = num(o, "cantoSilabas", d.cantoSilabas, 0f, 1f)
+            cantoSilabas = num(o, "cantoSilabas", d.cantoSilabas, 0f, 1f),
+            cantoHumanizar = num(o, "cantoHumanizar", d.cantoHumanizar, 0f, 1f)
         )
     }
 }
