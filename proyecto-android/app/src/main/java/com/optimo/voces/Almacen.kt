@@ -122,6 +122,9 @@ object Almacen {
         o.put("siseo", p.siseo.toDouble()); o.put("igualar", p.igualar.toDouble())
         o.put("expresividad", p.expresividad.toDouble()); o.put("variacionRitmo", p.variacionRitmo.toDouble())
         o.put("cantoEscala", p.cantoEscala); o.put("cantoMelodia", p.cantoMelodia)
+        o.put("cantoPartitura", p.cantoPartitura); o.put("cantoBpm", p.cantoBpm.toDouble()); o.put("cantoCorreccionMs", p.cantoCorreccionMs.toDouble())
+        o.put("cantoVibrato", p.cantoVibrato.toDouble()); o.put("cantoVibratoHz", p.cantoVibratoHz.toDouble()); o.put("cantoVibratoRetrasoMs", p.cantoVibratoRetrasoMs.toDouble())
+        o.put("cantoRepetir", p.cantoRepetir); o.put("cantoRitmo", p.cantoRitmo.toDouble()); o.put("cantoSilabas", p.cantoSilabas.toDouble())
         o.put("cantoAplanar", p.cantoAplanar.toDouble()); o.put("cantoTranspon", p.cantoTranspon.toDouble()); o.put("cantoNotaMs", p.cantoNotaMs.toDouble())
         return o
     }
@@ -167,7 +170,16 @@ object Almacen {
             cantoMelodia = o.optString("cantoMelodia", d.cantoMelodia).let { if (Canto.melodiaValida(it)) it else d.cantoMelodia },
             cantoAplanar = num(o, "cantoAplanar", d.cantoAplanar, 0f, 1f),
             cantoTranspon = num(o, "cantoTranspon", d.cantoTranspon, -12f, 12f),
-            cantoNotaMs = num(o, "cantoNotaMs", d.cantoNotaMs, 80f, 600f)
+            cantoNotaMs = num(o, "cantoNotaMs", d.cantoNotaMs, 80f, 600f),
+            cantoPartitura = o.optString("cantoPartitura", "").take(4000),
+            cantoBpm = num(o, "cantoBpm", d.cantoBpm, 30f, 240f),
+            cantoCorreccionMs = num(o, "cantoCorreccionMs", d.cantoCorreccionMs, 0f, 400f),
+            cantoVibrato = num(o, "cantoVibrato", d.cantoVibrato, 0f, 150f),
+            cantoVibratoHz = num(o, "cantoVibratoHz", d.cantoVibratoHz, 2f, 9f),
+            cantoVibratoRetrasoMs = num(o, "cantoVibratoRetrasoMs", d.cantoVibratoRetrasoMs, 0f, 1500f),
+            cantoRepetir = o.optBoolean("cantoRepetir", d.cantoRepetir),
+            cantoRitmo = num(o, "cantoRitmo", d.cantoRitmo, 0f, 1f),
+            cantoSilabas = num(o, "cantoSilabas", d.cantoSilabas, 0f, 1f)
         )
     }
 }
