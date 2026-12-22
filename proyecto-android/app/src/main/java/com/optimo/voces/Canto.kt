@@ -76,11 +76,47 @@ object Canto {
     private fun aMidi(f: Float) = 69.0 + 12.0 * ln(f / 440.0) / ln(2.0)
     private fun aHz(m: Double) = (440.0 * 2.0.pow((m - 69.0) / 12.0)).toFloat()
 
-    private val ESCALA = intArrayOf(0, 2, 4, 5, 7, 9, 11)
-    private val MELODIA = intArrayOf(0, 2, 4, 7, 4, 2, 5, 4, 2, 0, -1, 0)
+    class Item(val id: String, val nombre: String, val notas: IntArray)
+
+    /** Escalas (semitonos sobre la nota base) a las que se ajusta el autotune. */
+    val ESCALAS = listOf(
+        Item("mayor", "Mayor (alegre)", intArrayOf(0, 2, 4, 5, 7, 9, 11)),
+        Item("menor", "Menor (triste)", intArrayOf(0, 2, 3, 5, 7, 8, 10)),
+        Item("pentamayor", "Pentatónica mayor (popular)", intArrayOf(0, 2, 4, 7, 9)),
+        Item("pentamenor", "Pentatónica menor (rock)", intArrayOf(0, 3, 5, 7, 10)),
+        Item("blues", "Blues", intArrayOf(0, 3, 5, 6, 7, 10)),
+        Item("cromatica", "Cromática (todas las notas)", intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))
+    )
+
+    /** Melodías que «canta» el efecto Melodía cantarina (semitonos sobre la nota base). */
+    val MELODIAS = listOf(
+        Item("arpegio", "Arpegio (sube y baja)", intArrayOf(0, 4, 7, 12, 7, 4, 9, 5, 2, 7, 4, 0)),
+        Item("escala", "Escala (sube y baja)", intArrayOf(0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2)),
+        Item("nana", "Nana (suave)", intArrayOf(0, 0, 7, 7, 9, 9, 7, 5, 5, 4, 4, 2, 2, 0)),
+        Item("saltos", "Saltos (loca)", intArrayOf(0, 12, 7, -5, 4, 16, -3, 9, 0, 14, 5, -7)),
+        Item("sirena", "Sirena (dos notas)", intArrayOf(0, 5, 0, 5, 0, 5, 7, 5))
+    )
+
+    fun escalaValida(id: String) = ESCALAS.any { it.id == id }
+    fun melodiaValida(id: String) = MELODIAS.any { it.id == id }
+
+    /** Ajustes del canto. Por defecto, los de un perfil nuevo. */
+    class Opciones(
+        val escala: IntArray = ESCALAS[0].notas,
+        val melodia: IntArray = MELODIAS[0].notas,
+        val aplanar: Float = 0.6f,      // 0 = conserva la entonación; 1 = monótona sobre la nota
+        val transpon: Float = 0f,       // semitonos
+        val notaFrames: Int = 20        // tramas de 10 ms por nota
+    )
+
+    fun opciones(escala: String, melodia: String, aplanar: Float, transpon: Float, notaMs: Float) = Opciones(
+        (ESCALAS.firstOrNull { it.id == escala } ?: ESCALAS[0]).notas,
+        (MELODIAS.firstOrNull { it.id == melodia } ?: MELODIAS[0]).notas,
+        aplanar.coerceIn(0f, 1f), transpon.coerceIn(-12f, 12f), max(4, (notaMs / HOP_MS).roundToInt())
+    )
 
     /** Tono objetivo por trama (0 = no tocar). [modo] 0 = autotune a escala mayor, 1 = melodía. [a] = fuerza 0..1. */
-    fun objetivos(f0: FloatArray, modo: Int, a: Float): FloatArray {
+    fun objetivos(f0: FloatArray, modo: Int, a: Float, op: Opciones = Opciones()): FloatArray {
         val voz = f0.filter { it > 0f }.map { aMidi(it) }.sorted()
         val out = FloatArray(f0.size)
         if (voz.size < 5) return out
@@ -92,15 +128,15 @@ object Canto {
             val m = aMidi(f)
             val destino: Double
             if (modo == 0) {
-                val rel = m - tonica
+                val rel = (m - tonica) * (1.0 - op.aplanar)        // «aplanar» comprime la entonación hacia la nota base
                 val oct = floor(rel / 12.0)
                 val r = rel - 12 * oct
                 var mejor = 0.0; var dMin = 99.0
-                for (n in ESCALA + intArrayOf(12)) { val d = abs(r - n); if (d < dMin) { dMin = d; mejor = n.toDouble() } }
-                destino = tonica + 12 * oct + mejor
+                for (n in op.escala.toList() + 12) { val d = abs(r - n); if (d < dMin) { dMin = d; mejor = n.toDouble() } }
+                destino = tonica + 12 * oct + mejor + op.transpon
             } else {
-                if (!previa) { idx++; contador = 0 } else { contador++; if (contador % 28 == 0) idx++ }
-                destino = (tonica + MELODIA[idx.coerceAtLeast(0) % MELODIA.size]).toDouble()
+                if (!previa) { idx++; contador = 0 } else { contador++; if (contador % op.notaFrames == 0) idx++ }
+                destino = tonica + op.melodia[idx.coerceAtLeast(0) % op.melodia.size] + op.transpon + (1.0 - op.aplanar) * (m - tonica)
             }
             previa = true
             val fin = m + a * (destino - m)
@@ -139,7 +175,7 @@ object Canto {
             val m = marcas[k]
             val t = max(8, periodo(m))
             val i = idx(ts)
-            val razon = if (f0[i] > 0f && obj[i] > 0f) (obj[i] / f0[i]).toDouble().coerceIn(0.5, 2.0) else 1.0
+            val razon = if (f0[i] > 0f && obj[i] > 0f) (obj[i] / f0[i]).toDouble().coerceIn(0.35, 2.8) else 1.0
             for (j in -t until t) {
                 val src = m + j; val dst = ts + j
                 if (src < 0 || src >= x.size || dst < 0 || dst >= x.size) continue
@@ -152,10 +188,10 @@ object Canto {
         return y
     }
 
-    fun afinar(x: FloatArray, fm: Int, modo: Int, a: Float): FloatArray {
+    fun afinar(x: FloatArray, fm: Int, modo: Int, a: Float, op: Opciones = Opciones()): FloatArray {
         if (x.size < fm / 5) return x
         val f0 = contorno(x, fm)
-        val obj = objetivos(f0, modo, a.coerceIn(0f, 1f))
+        val obj = objetivos(f0, modo, a.coerceIn(0f, 1f), op)
         return psola(x, fm, f0, obj)
     }
 
