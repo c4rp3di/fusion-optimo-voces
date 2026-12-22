@@ -59,12 +59,20 @@ class Perfil(
 
     // ---- Naturalidad de la voz neuronal (1.4.0) ----
     var expresividad: Float = 0f,   // 0 = la del modelo; 0,3..1,2 = noise_scale de Piper (variación del tono)
-    var variacionRitmo: Float = 0f  // 0 = la del modelo; 0,3..1,5 = noise_w de Piper (variación de ritmo y pausas)
+    var variacionRitmo: Float = 0f, // 0 = la del modelo; 0,3..1,5 = noise_w de Piper (variación de ritmo y pausas)
+
+    // ---- Canto: ajustes de «Autotune» y «Melodía cantarina» (1.5.1) ----
+    var cantoEscala: String = "mayor",     // id de Canto.ESCALAS
+    var cantoMelodia: String = "arpegio",  // id de Canto.MELODIAS
+    var cantoAplanar: Float = 0.6f,        // 0..1  0 = conserva la entonación natural, 1 = monótona sobre la nota
+    var cantoTranspon: Float = 0f,         // -12..12 semitonos que se suben/bajan las notas objetivo
+    var cantoNotaMs: Float = 200f          // 80..600 ms que dura cada nota de la melodía
 ) {
     fun copia(): Perfil = Perfil(
         id, nombre, vozBase, velocidad, tono, tamano, volumen, pasoAlto, pasoBajo, distorsion, bits, reduccion,
         robot, robotHz, coro, ecoMs, ecoRep, ecoMezcla, reverbSala, reverbAmort, reverbMezcla, modelo,
-        afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador, limpiaRuido, puerta, siseo, igualar, expresividad, variacionRitmo
+        afinacion, efecto, efectoInt, entorno, entornoInt, ecualizador, limpiaRuido, puerta, siseo, igualar, expresividad, variacionRitmo,
+        cantoEscala, cantoMelodia, cantoAplanar, cantoTranspon, cantoNotaMs
     )
 
     /** true si ningún efecto de audio está activo (solo cambia lo que hace el motor base). */
