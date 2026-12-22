@@ -35,7 +35,7 @@ object EfectosExtra {
         Item("radiotactica", "Radio táctica"), Item("radiofm", "Radio FM"), Item("cinta", "Cinta de casete"),
         Item("flanger", "Flanger"), Item("armonizador", "Armonizador (acorde)"), Item("robotespectral", "Robot espectral"),
         Item("glitch", "Fallo digital"), Item("autotune", "Autotune (notas de la escala)"),
-        Item("melodia", "Melodía cantarina"), Item("susurro", "Susurro")
+        Item("melodia", "Melodía cantarina"), Item("susurro", "Susurro"), Item("cantar", "Modo canto (partitura)")
     )
 
     val ENTORNOS = listOf(
