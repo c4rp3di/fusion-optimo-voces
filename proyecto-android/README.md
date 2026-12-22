@@ -12,6 +12,12 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
   dataset de tu voz y exportarlo en ZIP (LJSpeech/Piper), enlaces a Colab/Kaggle (en Optimo si está instalado).
   El HTML también se puede abrir suelto en un navegador (usa un puente de mentira) para editarlo en Fusion.
 
+## Novedades 1.6.1
+- **Voz menos metálica en autotune, melodía y canto**: la normalización del PSOLA se suaviza (antes variaba hasta 7× al bajar el tono), se iguala el volumen al original, las marcas de tono se alinean por correlación y se usa una ventana más ancha al bajar el tono.
+- Nuevo ajuste **Humanizar** (deriva lenta, vibración leve y marcas aleatorias): sube si suena a robot.
+- **Editor rediseñado**: los ajustes están en secciones plegables (toca el título para desplegar), cada una con «Restablecer esta sección». La barra con el texto de prueba y **▶ Probar** queda fija abajo.
+- Modo canto: «Subir o bajar las notas» ya es accesible.
+
 ## Descripciones
 Cada control del editor lleva una descripción corta de qué hace (`DESC` en `index.html`).
 
