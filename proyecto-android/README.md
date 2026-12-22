@@ -1,4 +1,4 @@
-# Optimo Voces 1.4.0
+# Optimo Voces 1.5.0
 
 Motor de texto a voz del sistema + estudio para crear voces. Paquete `com.optimo.voces`. Compila con Fusion (misma
 combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk 26; única dependencia: androidx.webkit).
@@ -21,6 +21,7 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
 - **Altavoz** (8 ecualizadores): reloj, móvil, auriculares, Bluetooth, cine en casa, coche, telefonía.
 - Pestaña Voces > «Plantillas con efectos y lugares»: 14 voces de ejemplo que se añaden con un toque.
 - **Limpieza** (`Limpieza.kt`, se aplica antes que nada): reducir ruido de fondo (resta espectral), puerta de ruido, suavizar «s» estridentes e igualar volumen entre frases. Plantilla «Voz limpia».
+- **Canto** (1.5.0, `Canto.kt`): efectos *Autotune* (lleva el tono a las notas de una escala), *Melodía cantarina* (la voz «canta» una melodía que cambia de nota en cada sílaba; PSOLA, no cambia la duración) y *Susurro*. Plantillas de estilo: Cantarín, Karaoke, Susurro, Voz grave, Locutor, Radio antigua.
 - **Naturalidad** (1.4.0, voces neuronales): «Expresividad del tono» (noise_scale) y «Variación del ritmo y las pausas» (noise_w) de Piper, por voz; 0 = el valor del modelo.
 - Clonación de voz: es la app aparte ClonaVoz.
 
@@ -33,7 +34,7 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
 - Sin probar en un móvil real todavía: el entrenamiento, la importación y la voz neuronal son lo primero a verificar.
 
 ## Estructura
-- `Perfil, Wav, Efectos, EfectosExtra, Limpieza, AudioUtil, Dataset, Fonemas`: lógica pura (sin Android), probada en el ordenador.
+- `Perfil, Wav, Efectos, EfectosExtra, Canto, Limpieza, AudioUtil, Dataset, Fonemas`: lógica pura (sin Android), probada en el ordenador.
 - `Motor, Neuronal, Modelos, Sintesis, ServicioVoz, ActividadesTts`: motores de voz. `Grabador, Reproductor`: audio.
 - `Puente, MainActivity`: WebView + puente JS (solo contenido propio, enlaces externos fuera).
 - `assets/frases/es.txt`: ~1050 frases para grabar (editable; las 121 primeras no han cambiado, así que las grabaciones antiguas siguen valiendo).
