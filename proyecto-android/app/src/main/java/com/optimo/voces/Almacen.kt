@@ -121,6 +121,8 @@ object Almacen {
         o.put("limpiaRuido", p.limpiaRuido.toDouble()); o.put("puerta", p.puerta.toDouble())
         o.put("siseo", p.siseo.toDouble()); o.put("igualar", p.igualar.toDouble())
         o.put("expresividad", p.expresividad.toDouble()); o.put("variacionRitmo", p.variacionRitmo.toDouble())
+        o.put("cantoEscala", p.cantoEscala); o.put("cantoMelodia", p.cantoMelodia)
+        o.put("cantoAplanar", p.cantoAplanar.toDouble()); o.put("cantoTranspon", p.cantoTranspon.toDouble()); o.put("cantoNotaMs", p.cantoNotaMs.toDouble())
         return o
     }
 
@@ -160,7 +162,12 @@ object Almacen {
             siseo = num(o, "siseo", d.siseo, 0f, 1f),
             igualar = num(o, "igualar", d.igualar, 0f, 1f),
             expresividad = num(o, "expresividad", d.expresividad, 0f, 1.5f),
-            variacionRitmo = num(o, "variacionRitmo", d.variacionRitmo, 0f, 2f)
+            variacionRitmo = num(o, "variacionRitmo", d.variacionRitmo, 0f, 2f),
+            cantoEscala = o.optString("cantoEscala", d.cantoEscala).let { if (Canto.escalaValida(it)) it else d.cantoEscala },
+            cantoMelodia = o.optString("cantoMelodia", d.cantoMelodia).let { if (Canto.melodiaValida(it)) it else d.cantoMelodia },
+            cantoAplanar = num(o, "cantoAplanar", d.cantoAplanar, 0f, 1f),
+            cantoTranspon = num(o, "cantoTranspon", d.cantoTranspon, -12f, 12f),
+            cantoNotaMs = num(o, "cantoNotaMs", d.cantoNotaMs, 80f, 600f)
         )
     }
 }
