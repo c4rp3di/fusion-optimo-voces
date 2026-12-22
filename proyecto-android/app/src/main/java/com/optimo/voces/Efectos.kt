@@ -45,7 +45,7 @@ object Efectos {
         if (p.robot > 0.01f) x = robot(x, fm, p.robotHz, p.robot)
         if (p.distorsion > 0.01f) x = distorsion(x, p.distorsion)
         if (p.coro > 0.01f) x = coro(x, fm, p.coro)
-        if (p.efecto.isNotEmpty() && p.efectoInt > 0.01f) x = EfectosExtra.efecto(x, fm, p.efecto, p.efectoInt)
+        if (p.efecto.isNotEmpty() && p.efectoInt > 0.01f) x = EfectosExtra.efecto(x, fm, p.efecto, p.efectoInt, Canto.opciones(p.cantoEscala, p.cantoMelodia, p.cantoAplanar, p.cantoTranspon, p.cantoNotaMs))
         if (p.ecoMezcla > 0.01f && p.ecoRep > 0.01f) x = eco(x, fm, p.ecoMs, p.ecoRep, p.ecoMezcla)
         if (p.reverbMezcla > 0.01f) x = reverb(x, fm, p.reverbSala, p.reverbAmort, p.reverbMezcla)
         if (p.entorno.isNotEmpty() && p.entornoInt > 0.01f) x = EfectosExtra.entorno(x, fm, p.entorno, p.entornoInt)
