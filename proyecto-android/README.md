@@ -1,4 +1,4 @@
-# Optimo Voces 1.5.0
+# Optimo Voces 1.5.1
 
 Motor de texto a voz del sistema + estudio para crear voces. Paquete `com.optimo.voces`. Compila con Fusion (misma
 combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk 26; única dependencia: androidx.webkit).
@@ -12,6 +12,9 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
   dataset de tu voz y exportarlo en ZIP (LJSpeech/Piper), enlaces a Colab/Kaggle (en Optimo si está instalado).
   El HTML también se puede abrir suelto en un navegador (usa un puente de mentira) para editarlo en Fusion.
 
+## Descripciones
+Cada control del editor lleva una descripción corta de qué hace (`DESC` en `index.html`).
+
 ## Efectos, lugares y altavoces (nuevo en 1.3.0)
 `EfectosExtra.kt` (Kotlin puro, escrito desde cero; el catálogo se inspira en el de Tsubaki/SmartStack, sin copiar su código GPL):
 - **Afinación** ±12 semitonos sin cambiar la velocidad (WSOLA + remuestreo).
@@ -21,7 +24,7 @@ combinación que Optimo: AGP 8.5.0, Kotlin 1.9.24, JDK 17, compileSdk 34, minSdk
 - **Altavoz** (8 ecualizadores): reloj, móvil, auriculares, Bluetooth, cine en casa, coche, telefonía.
 - Pestaña Voces > «Plantillas con efectos y lugares»: 14 voces de ejemplo que se añaden con un toque.
 - **Limpieza** (`Limpieza.kt`, se aplica antes que nada): reducir ruido de fondo (resta espectral), puerta de ruido, suavizar «s» estridentes e igualar volumen entre frases. Plantilla «Voz limpia».
-- **Canto** (1.5.0, `Canto.kt`): efectos *Autotune* (lleva el tono a las notas de una escala), *Melodía cantarina* (la voz «canta» una melodía que cambia de nota en cada sílaba; PSOLA, no cambia la duración) y *Susurro*. Plantillas de estilo: Cantarín, Karaoke, Susurro, Voz grave, Locutor, Radio antigua.
+- **Canto** (1.5.0, `Canto.kt`): efectos *Autotune* (lleva el tono a las notas de una escala), *Melodía cantarina* (la voz «canta» una melodía que cambia de nota en cada sílaba; PSOLA, no cambia la duración) y *Susurro*. Ajustes (1.5.1): escala (6), melodía (5), «aplanar la entonación», subir/bajar notas y duración de cada nota. Plantillas de estilo: Cantarín, Karaoke, Susurro, Voz grave, Locutor, Radio antigua.
 - **Naturalidad** (1.4.0, voces neuronales): «Expresividad del tono» (noise_scale) y «Variación del ritmo y las pausas» (noise_w) de Piper, por voz; 0 = el valor del modelo.
 - Clonación de voz: es la app aparte ClonaVoz.
 
